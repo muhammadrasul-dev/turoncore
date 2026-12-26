@@ -143,6 +143,7 @@ const { t } = Astro.props;
                 type="text"
                 id="modal-name"
                 name="name"
+                pattern=".*\S.*"
                 required
                 autocomplete="name"
                 placeholder={t.modal.formNamePlaceholder}
@@ -170,6 +171,8 @@ const { t } = Astro.props;
                   type="tel"
                   id="modal-phone"
                   name="phone"
+                  pattern="[0-9]{9}"
+                  aria-describedby="contactmodal-phone-hint"
                   required
                   autocomplete="tel"
                   inputmode="numeric"
@@ -177,6 +180,7 @@ const { t } = Astro.props;
                   class="phone-field-input"
                 />
               </label>
+              <p id="contactmodal-phone-hint" data-phone-hint hidden class="mt-1 text-sm text-red-700" role="alert">{t.contact.phoneHint}</p>
             </div>
 
             <div>

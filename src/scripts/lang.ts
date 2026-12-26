@@ -4,6 +4,7 @@ function setMenuOpen(dropdown: Element, open: boolean) {
   const chevron = dropdown.querySelector<HTMLElement>('[data-lang-chevron]');
   if (!trigger || !menu) return;
 
+  menu.toggleAttribute('inert', !open);
   trigger.setAttribute('aria-expanded', String(open));
   menu.classList.toggle('scale-95', !open);
   menu.classList.toggle('opacity-0', !open);
@@ -42,7 +43,10 @@ function bindLangListeners() {
   });
 
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') closeAllLangMenus();
+    if (event.key === 'Escape') {
+      document.querySelector<HTMLElement>('[data-lang-trigger][aria-expanded="true"]')?.focus();
+      closeAllLangMenus();
+    }
   });
 }
 

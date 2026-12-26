@@ -1,0 +1,14 @@
+---
+import type { Translations } from '../i18n/ui';
+const { t } = Astro.props as { t: Translations };
+---
+<section id="trust" class="shell pb-10 md:pb-16">
+  <dl class="grid grid-cols-3 divide-x divide-hairline rounded-3xl border border-hairline bg-bg-soft py-5 md:py-7">
+    {t.trust.metrics.map(metric => (
+      <div class="px-1 text-center">
+        <dt class="tabular font-display text-2xl font-bold text-accent md:text-4xl">{metric.value}</dt>
+        <dd class="mt-1 text-xs font-medium text-muted md:text-base">{metric.label}</dd>
+      </div>
+    ))}
+  </dl>
+</section>

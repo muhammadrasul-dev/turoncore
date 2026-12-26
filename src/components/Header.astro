@@ -36,6 +36,7 @@ const contactHref = getLocalizedPath('/contact', lang);
             <a
               href={item.href}
               data-navlink={item.href}
+              data-contact={item.href === contactHref || undefined}
               class="relative shrink-0 rounded-full px-3 py-2 text-sm font-medium text-muted transition-colors duration-300 hover:text-ink whitespace-nowrap md:px-3.5 md:text-[0.95rem] xl:px-4"
             >
               <span class="relative z-10">{item.label}</span>
@@ -190,6 +191,22 @@ const contactHref = getLocalizedPath('/contact', lang);
 
   :global(a[data-navlink].active) .nav-pill {
     opacity: 1;
+  }
+
+  #primary-nav [data-contact] {
+    color: var(--c-accent-deep);
+    background: var(--c-accent-soft);
+  }
+
+  #primary-nav [data-contact]:hover {
+    background: var(--c-accent);
+    color: white;
+  }
+
+  #primary-nav [data-contact] .nav-pill { display: none; }
+
+  @media (max-width: 355px) {
+    #header-bar :global(.tc-logo-img) { height: 1.55rem; }
   }
 
   #primary-nav {

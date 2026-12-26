@@ -1,4 +1,4 @@
-import { hasSubmittedLead, markLeadSubmitted, readLeadForm, submitLead } from './forms.ts';
+import { bindContactFields, hasSubmittedLead, markLeadSubmitted, readLeadForm, submitLead } from './forms.ts';
 
 const SESSION_KEY = 'tc-modal-shown';
 const LAST_SHOWN_KEY = 'tc-modal-last-shown';
@@ -164,17 +164,7 @@ function bindContactModal() {
   );
 
   if (form) {
-    const phoneInput = form.querySelector('input[name="phone"]') as HTMLInputElement | null;
-    if (phoneInput) {
-      phoneInput.addEventListener(
-        'input',
-        () => {
-          phoneInput.value = phoneInput.value.replace(/\D/g, '').slice(0, 9);
-        },
-        { signal }
-      );
-    }
-
+    bindContactFields(form, signal);
     form.addEventListener(
       'submit',
       async (e) => {

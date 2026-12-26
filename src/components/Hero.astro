@@ -12,15 +12,14 @@ interface Props {
 const { lang, t } = Astro.props;
 const projects = await getProjects(lang);
 const featured = projects.find((p) => p.data.pageSlug === 'fasgo') ?? projects[0];
-const bySlug = (slug: string) => projects.find((p) => p.data.pageSlug === slug);
-// Store screenshots fanned behind the glass cards: centre, left, right
-const shots = [bySlug('yubomarket'), bySlug('tmschool'), bySlug('onefin')]
-  .filter((p) => p && p.data.screenshots.length)
-  .map((p) => ({ src: p!.data.screenshots[0], title: p!.data.title }));
+const shots = [
+  featured,
+  ...projects.filter(p => p !== featured && ['yubomarket', 'onefin'].includes(p.data.pageSlug)),
+];
 ---
 
-<section id="hero" class="relative overflow-hidden pt-28 pb-16 md:pt-36 lg:flex lg:min-h-[88svh] lg:items-center lg:pb-20">
-  <div class="shell relative z-10 grid w-full items-center gap-12 lg:grid-cols-[1.05fr_1fr] lg:gap-10">
+<section id="hero" class="relative overflow-hidden pt-26 pb-6 md:pt-34 md:pb-10">
+  <div class="shell relative z-10 grid w-full items-center gap-6 lg:grid-cols-[1.1fr_1fr] lg:gap-10">
     <div class="flex flex-col items-start">
       <span
         class="inline-flex items-center gap-2 rounded-full bg-accent-soft px-3.5 py-1.5 text-[0.75rem] font-semibold text-accent-deep"
@@ -34,17 +33,17 @@ const shots = [bySlug('yubomarket'), bySlug('tmschool'), bySlug('onefin')]
         {t.hero.badge}
       </span>
 
-      <h1 class="display mt-6 text-[clamp(2.3rem,1.3rem+3vw,3.7rem)] leading-[1.06] text-ink">
+      <h1 class="display mt-5 text-ink">
         {t.hero.title}{' '}
-        <span class="accent-text">{t.hero.titleHighlight}</span>
+        <span class="accent-text block">{t.hero.titleHighlight}</span>
       </h1>
 
-      <p class="lede mt-6 max-w-xl">
+      <p class="lede mt-5 max-w-xl">
         {t.hero.subtitle}
       </p>
 
-      <div class="mt-9 flex flex-wrap items-center gap-3">
-        <Button href="#contact" variant="primary" size="lg" class="group max-sm:!whitespace-normal">
+      <div class="actions mt-7 flex flex-wrap items-center gap-3">
+        <Button href="#contact" variant="primary" size="md" class="group max-sm:!whitespace-normal">
           {t.hero.ctaPrimary}
           <svg
             class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
@@ -58,137 +57,78 @@ const shots = [bySlug('yubomarket'), bySlug('tmschool'), bySlug('onefin')]
             <path d="M5 12h13M13 6l6 6-6 6"></path>
           </svg>
         </Button>
-        <Button href={getLocalizedPath('/services/partnership', lang)} variant="soft" size="lg" class="max-sm:!whitespace-normal">
+        <Button href={getLocalizedPath('/services/partnership', lang)} variant="soft" size="md" class="max-sm:!whitespace-normal">
           {t.hero.ctaSecondary}
         </Button>
       </div>
 
-      <ul class="mt-12 flex flex-wrap gap-x-7 gap-y-2 text-sm font-semibold text-faint" aria-label={t.trust.title}>
-        {projects.slice(0, 5).map((p) => <li>{p.data.title}</li>)}
-      </ul>
     </div>
 
-    <div class="hero-visual relative mx-auto h-[26rem] w-full max-w-[34rem] sm:h-[30rem] lg:h-[34rem]" aria-hidden="true">
+    <div class="hero-visual relative mx-auto w-full max-w-[31rem]">
       <span class="blob blob-green" style="width:85%;aspect-ratio:1;left:8%;top:-6%"></span>
       <span class="blob blob-lime" style="width:60%;aspect-ratio:1;right:-12%;top:40%"></span>
       <span class="blob blob-mint" style="width:55%;aspect-ratio:1;left:-10%;top:45%"></span>
 
-      {
-        shots.map((shot, i) => (
-          <img
-            class:list={['hero-shot', `hero-shot-${i}`]}
-            src={shot.src}
-            alt=""
-            width="690"
-            height="1496"
-            decoding="async"
-            fetchpriority={i === 0 ? 'high' : 'low'}
-            loading={i === 0 ? 'eager' : 'lazy'}
-          />
-        ))
-      }
-
-      <div class="glass hero-card hero-card-project">
-        <span class="hero-card-kicker">{featured.data.title}</span>
-        <b>{featured.data.highlight}</b>
-        <span class="hero-card-line"></span>
-        <span class="hero-card-line" style="width:70%"></span>
-      </div>
-
-      <div class="glass hero-card hero-card-stat">
-        <b class="tabular">30K+</b>
-        <span>{t.common.downloads}</span>
-      </div>
+      {shots.map(({data},i) => (
+        <a class={`shot shot-${i}`} href={getLocalizedPath('/projects/'+data.pageSlug,lang)}
+          aria-label={t.common.viewProject + ' · ' + data.title}>
+          <img src={data.screenshots[0]} width="560" height="1214" alt="" fetchpriority={i === 0 ? 'high' : 'auto'}/>
+        </a>
+      ))}
+      <a class="glass project" href={getLocalizedPath('/projects/'+featured.data.pageSlug,lang)}>
+        <img src={featured.data.icon} alt="" width="44" height="44" />
+        <span><strong>{featured.data.title}</strong>{featured.data.category}</span>
+        <span class="open" aria-hidden="true">↗</span>
+      </a>
     </div>
   </div>
 </section>
 
 <style>
-  .hero-shot {
+  h1.display { font-size: clamp(2rem, 4.25vw, 3.55rem); line-height: 1.09; }
+  .hero-visual { aspect-ratio: 1.04; }
+  .shot {
     position: absolute;
-    top: 3%;
-    width: 42%;
-    max-width: 14rem;
-    aspect-ratio: 690 / 1496;
-    object-fit: cover;
-    border-radius: 1.6rem;
-    box-shadow: 0 34px 60px -30px rgba(0, 0, 0, 0.45);
+    width: 41%;
+    top: 4%;
+    left: 29.5%;
+    border-radius: 13% / 6%;
+    overflow: hidden;
+    box-shadow: 0 26px 44px -22px #102c2959, 0 0 0 1px #142c2810;
+    transition: translate .35s var(--ease);
   }
-
-  .hero-shot-0 {
-    left: 50%;
-    z-index: 2;
-    transform: translateX(-50%);
-  }
-
-  .hero-shot-1 {
-    left: 6%;
-    top: 10%;
-    transform: rotate(-7deg) scale(0.88);
-    opacity: 0.95;
-  }
-
-  .hero-shot-2 {
-    right: 6%;
-    top: 10%;
-    transform: rotate(7deg) scale(0.88);
-    opacity: 0.95;
-  }
-
-  .hero-card {
-    z-index: 3;
+  .shot:hover, .shot:focus-visible { translate: 0 -3%; z-index: 4; }
+  .shot-0 { z-index: 2; }
+  .shot-1 { left: 4%; top: 9%; transform: rotate(-9deg) scale(.85); }
+  .shot-2 { left: 55%; top: 9%; transform: rotate(9deg) scale(.85); }
+  .project {
     position: absolute;
-    display: grid;
-    gap: 0.5rem;
-    padding: 1.1rem 1.2rem;
-    border-radius: 1.4rem;
-    color: var(--c-muted);
-    font-size: 0.85rem;
-  }
-
-  .hero-card b {
-    color: var(--c-text);
-    font-family: var(--font-display);
-    font-weight: 600;
-    letter-spacing: -0.02em;
-  }
-
-  .hero-card-project {
-    left: 0;
-    bottom: 10%;
-    width: min(15rem, 55%);
-  }
-
-  .hero-card-project b {
-    font-size: 1rem;
-    line-height: 1.25;
-  }
-
-  .hero-card-kicker {
-    font-size: 0.7rem;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--c-accent-deep);
-  }
-
-  .hero-card-line {
-    height: 0.4rem;
-    border-radius: 1rem;
-    background: rgba(29, 29, 31, 0.12);
-  }
-
-  .hero-card-stat {
-    right: 0;
+    left: 3%;
     bottom: 4%;
-    background: rgba(255, 255, 255, 0.72);
-    gap: 0.25rem;
-    min-width: 9rem;
+    z-index: 5;
+    border-radius: 1.35rem;
+    display: flex;
+    align-items: center;
+    gap: .8rem;
+    padding: .85rem 1rem;
+    background: rgb(255 255 255 / 88%);
+    box-shadow: 0 14px 36px -12px #113b3438;
+    font-size: .82rem;
+    color: var(--c-muted);
   }
-
-  .hero-card-stat b {
-    font-size: 2.4rem;
-    line-height: 1;
-    color: var(--c-accent);
+  .project img { border-radius: .8rem; }
+  .project strong { display: block; color: var(--c-text); font-size: 1rem; }
+  .open { font-size: 1.2rem; color: var(--c-accent); padding-left: .4rem; }
+  .project:hover strong { color: var(--c-accent); }
+  @media(max-width: 1023px) {
+    h1.display { font-size: clamp(1.85rem, 8.6vw, 3.3rem); }
+    .hero-visual { max-width: 25rem; }
+  }
+  @media(max-width: 560px) {
+    .actions { gap: .6rem; }
+    .actions :global(.btn) { padding: .85rem 1rem; font-size: .87rem; gap: .35rem; }
+    .project { padding: .6rem .75rem; gap: .55rem; font-size: .73rem; }
+    .project img { width: 36px; }
+    .lede { font-size: 1rem; }
   }
 </style>

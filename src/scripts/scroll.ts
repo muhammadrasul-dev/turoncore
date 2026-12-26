@@ -58,7 +58,7 @@ function scrollToTop(onComplete: () => void) {
 }
 
 function scrollToHash(href: string) {
-  const target = document.querySelector(href);
+  const target = document.getElementById(href.slice(1));
   if (!target) return false;
 
   const top = (target as HTMLElement).getBoundingClientRect().top + window.scrollY - headerOffset();
@@ -74,6 +74,8 @@ function scrollToHash(href: string) {
     window.scrollTo({ top, behavior: 'smooth' });
   }
 
+  if (!target.hasAttribute('tabindex')) target.tabIndex = -1;
+  target.focus({ preventScroll: true });
   history.pushState(null, '', href);
   return true;
 }

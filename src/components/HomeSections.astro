@@ -1,14 +1,10 @@
 ---
 import Hero from './Hero.astro';
-import ClientLogos from './ClientLogos.astro';
+import TrustMetrics from './TrustMetrics.astro';
 import WhatWeDo from './WhatWeDo.astro';
 import MobileExpertise from './MobileExpertise.astro';
-import ForBusinesses from './ForBusinesses.astro';
-import ForITCompanies from './ForITCompanies.astro';
-import WhyTuronCore from './WhyTuronCore.astro';
 import Process from './Process.astro';
 import Portfolio from './Portfolio.astro';
-import TechStack from './TechStack.astro';
 import FAQ from './FAQ.astro';
 import Contact from './Contact.astro';
 import type { Lang, Translations } from '../i18n/ui';
@@ -22,14 +18,20 @@ const { lang, t } = Astro.props;
 ---
 
 <Hero lang={lang} t={t} />
-<WhyTuronCore t={t} />
-<ClientLogos t={t} />
+<TrustMetrics t={t} />
+<Portfolio lang={lang} t={t} />
 <WhatWeDo lang={lang} t={t} />
 <MobileExpertise t={t} />
-<ForBusinesses t={t} />
-<ForITCompanies t={t} />
 <Process t={t} />
-<Portfolio lang={lang} t={t} />
-<TechStack t={t} />
 <FAQ lang={lang} t={t} />
 <Contact t={t} />
+
+<style>
+  /* Keep spacing consistent across the homepage without changing detail pages. */
+  :global(#main:has(#hero) .section) {
+    padding-block: clamp(3rem, 5vw, 4.75rem);
+  }
+  :global(#main:has(#hero) #faq) {
+    background: var(--c-bg-soft);
+  }
+</style>

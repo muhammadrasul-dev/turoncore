@@ -8,7 +8,7 @@
     "serviceTypes": [
       "Mobil mahsulot ishlab chiqish",
       "Mobil dasturlash hamkorligi",
-      "Dedicated mobil jamoa",
+      "Loyihangizga ajratilgan mobil jamoa",
       "Mahsulot discovery va konsalting",
       "Web va qo'llab-quvvatlovchi tizimlar"
     ],
@@ -71,17 +71,17 @@
   },
   "hero": {
     "badge": "TuronCore — mobil dasturlash hamkori",
-    "title": "Mobil mahsulotingizni",
-    "titleHighlight": "ishonchli jamoaga topshiring.",
+    "title": "G‘oyangizni",
+    "titleHighlight": "mobil ilovaga aylantiramiz.",
     "typewriterPhrases": [
       "dasturlash hamkoringiz",
       "bizneslar va startaplar uchun",
       "IT kompaniyalar va agentliklar uchun",
       "o'sadigan mahsulotlar yaratamiz"
     ],
-    "subtitle": "Bizneslar uchun mobil ilovalar yaratamiz. IT kompaniyalarga esa loyihalarini ishonchli mobile development jamoasi bilan kengaytirishga yordam beramiz.",
+    "subtitle": "Bizneslar uchun iOS va Android ilovalarini ishlab chiqamiz. IT kompaniyalarga mobil jamoa sifatida qo‘shilamiz.",
     "ctaPrimary": "Loyihani muhokama qilish",
-    "ctaSecondary": "IT kompaniyamisiz? Hamkorlik",
+    "ctaSecondary": "IT hamkorlik",
     "assemble": {
       "labels": {
         "payment": "To'lov tizimi",
@@ -102,7 +102,7 @@
   },
   "whatWeDo": {
     "eyebrow": "Nima qilamiz",
-    "title": "Muvaffaqiyat uchun uch yo'nalish",
+    "title": "Qanday yordam bera olamiz?",
     "subtitle": "Mahsulot kerak bo'lsa, hamkor kerak bo'lsa yoki jamoa kerak bo'lsa — to'g'ri model bizda bor.",
     "items": [
       {
@@ -121,7 +121,7 @@
       },
       {
         "label": "Jamoa",
-        "title": "Dedicated mobil jamoa",
+        "title": "Loyihangizga ajratilgan mobil jamoa",
         "description": "Biznesingiz kengayganda tajribali mobil dasturlash jamoasini taqdim etamiz.",
         "cta": "Jamoangizni tuzing",
         "slug": "dedicated-team"
@@ -130,8 +130,8 @@
   },
   "mobileExpertise": {
     "eyebrow": "Ekspertiza",
-    "title": "Mobil dasturlash — bizning asosiy yo'nalishimiz",
-    "subtitle": "Biz natija beramiz — faqat texnologiyalar ro'yxatini ko'rsatmaymiz. Mana nima yaratamiz va hal qilamiz.",
+    "title": "Mobil ilovangiz uchun",
+    "subtitle": "G‘oyani tekshirishdan tortib, mavjud ilovani tezlashtirish va do‘konlarga chiqarishgacha.",
     "capabilities": [
       "Android dasturlash",
       "iOS dasturlash",
@@ -182,7 +182,7 @@
         "description": "TuronCore kompaniyangiz bilan birgalikda dedicated mobil texnologiya hamkori sifatida ishlaydi."
       },
       {
-        "title": "Dedicated mobil jamoa",
+        "title": "Loyihangizga ajratilgan mobil jamoa",
         "description": "Loyihangiz ehtiyojlariga mos tajribali mobil jamoa taqdim etamiz."
       }
     ],
@@ -243,8 +243,9 @@
     ]
   },
   "portfolio": {
+    "all": "Barcha loyihalar",
     "eyebrow": "Ishlarimiz",
-    "title": "Yaratgan loyihalarimiz",
+    "title": "Tanlangan loyihalar",
     "subtitle": "Fintex, logistika, ta'lim va e-commerce sohalarida o'lchanadigan natijalar",
     "comingSoon": "Tez orada",
     "inProcess": "Jarayonda",
@@ -280,9 +281,10 @@
     "yaqintv": "Media va striming"
   },
   "contact": {
+    "phoneHint": "+998 dan keyin 9 ta raqam kiriting.",
     "eyebrow": "Bog'lanish",
     "title": "Keling, bog'lanamiz",
-    "subtitle": "Loyihangiz, hamkorlik yoki texnik ehtiyojingiz haqida bizga yozing. Siz uchun eng to'g'ri yechimni birgalikda topamiz.",
+    "subtitle": "Loyihangiz haqida qisqacha yozing yoki biz bilan bevosita bog‘laning.",
     "form": {
       "name": "Ismingiz",
       "phone": "Telefon raqamingiz",
@@ -291,7 +293,7 @@
       "interestOptions": [
         "Mobil mahsulot ishlab chiqish",
         "Mobil dasturlash hamkorligi",
-        "Ajratilgan mobil jamoa",
+        "Loyihangizga ajratilgan mobil jamoa",
         "Web va qo'llab-quvvatlovchi tizimlar",
         "Mahsulot discovery va konsalting",
         "Hali aniq emas"
@@ -380,7 +382,7 @@
       { "value": "Mobile App Development", "label": "Mobil ilova ishlab chiqish" },
       { "value": "Web Development", "label": "Veb-dasturlash" },
       { "value": "Existing Product Development", "label": "Mavjud mahsulotni rivojlantirish" },
-      { "value": "Dedicated Mobile Team", "label": "Ajratilgan mobil jamoa" },
+      { "value": "Dedicated Mobile Team", "label": "Loyihangizga ajratilgan mobil jamoa" },
       { "value": "B2B Partnership", "label": "B2B hamkorlik" },
       { "value": "Technical Consulting", "label": "Texnik konsultatsiya" },
       { "value": "Other", "label": "Boshqa" }

@@ -185,7 +185,7 @@ const jsonLd = {
       href="#main"
       class="btn btn-primary sr-only px-5 py-2.5 text-sm focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100]"
     >
-      Skip to content
+      {{ uz: 'Asosiy mazmunga o‘tish', en: 'Skip to content', ru: 'Перейти к содержимому' }[lang]}
     </a>
 
     <Header lang={lang} t={t} />
@@ -196,9 +196,9 @@ const jsonLd = {
 
     <Footer lang={lang} t={t} />
 
-    <FloatingContact lang={lang} t={t} />
+    {contentPath !== '/' && contentPath !== '/contact' && <FloatingContact lang={lang} t={t} />}
 
-    <ContactModal lang={lang} t={t} />
+    {contentPath !== '/' && contentPath !== '/contact' && <ContactModal lang={lang} t={t} />}
 
     <script>
       import { bindPage } from '../scripts/page.ts';

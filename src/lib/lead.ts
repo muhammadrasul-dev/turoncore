@@ -97,6 +97,9 @@ export function isSpam(lead: LeadPayload) {
 }
 
 export function isValidLead(lead: LeadPayload) {
+  if (lead.source === 'contact' || lead.source === 'modal') {
+    if (!/^(?:\+998 ?)?\d{9}$/.test(lead.phone ?? '')) return false;
+  }
   if (lead.source === 'contact') {
     return Boolean(lead.name && lead.phone && lead.interest && lead.message);
   }
