@@ -1,0 +1,54 @@
+---
+const { slug } = Astro.props as { slug: string };
+const shot = slug === 'onefin' ? 3 : 1;
+---
+<span class:list={['device', slug]} aria-hidden="true">
+  <span class="screen">
+    <img src={`/images/portfolio/screens/${slug}-${shot}.webp`} alt="" />
+  </span>
+</span>
+
+<style>
+  .device {
+    display: block;
+    position: relative;
+    aspect-ratio: 1 / 2.08;
+    width: 100%;
+    border-radius: 17% / 8.2%;
+    background: linear-gradient(115deg,#777,#eee 12%,#555 26%,#aaa 38%,#333 65%,#ddd 85%,#666);
+    box-shadow: inset 1px 1px 2px #fff, inset -2px -1px 2px #222, -3px 2px 0 #666,
+      -5px 3px 1px #bbb, -7px 4px 1px #444, -10px 15px 22px -10px #12152255;
+  }
+  .screen {
+    position: absolute;
+    inset: 1.8% 3.7%;
+    border-radius: 15% / 7.2%;
+    box-shadow: 0 0 0 4px #0a0a0c;
+    overflow: hidden;
+    background: white;
+  }
+  /* Crop the store artwork to the screen inside each marketing image. */
+  img { position: absolute; max-width: none; width: 120%; left: -10%; top: -29%; }
+  .onefin img { width: 200%; left: -50%; top: -55%; }
+  .tmschool img { top: -35%; height: 141%; }
+  .pitgo img { width: 132%; left: -16%; top: -37%; height: 150%; }
+  .fasgo img { width: 100%; left: 0; top: 0; height: 100%; }
+  .fasgo .screen::before {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    inset: 15% 0 63%;
+    background: linear-gradient(#1edfd1, #1bcdd4);
+    mask-image: linear-gradient(transparent, black 10% 90%, transparent);
+  }
+  .fasgo .screen::after {
+    content: '';
+    position: absolute;
+    background: #0a0a0c;
+    width: 32%;
+    left: 34%;
+    top: 2%;
+    height: 4%;
+    border-radius: 999px;
+  }
+</style>

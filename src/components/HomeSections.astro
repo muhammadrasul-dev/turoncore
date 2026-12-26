@@ -34,4 +34,17 @@ const { lang, t } = Astro.props;
   :global(#main:has(#hero) #faq) {
     background: var(--c-bg-soft);
   }
+  :global(#main:has(#hero) .headline) {
+    font: 720 clamp(2rem,4vw,3.6rem)/1.08 var(--font-sans);
+    letter-spacing: -.055em;
+  }
+  :global(#main:has(#hero) #contact .surface) {
+    border: 1px solid white;
+    background: #ffffffb8;
+    backdrop-filter: blur(24px);
+    box-shadow: 0 24px 70px -24px #1f4a5a33;
+  }
+  :global(#main:has(#hero) #contact) {
+    background: linear-gradient(white,transparent),url('/images/liquid.webp') center / cover;
+  }
 </style>
