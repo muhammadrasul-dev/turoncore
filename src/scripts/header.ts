@@ -37,6 +37,7 @@ export function initMobileMenu() {
   };
 
   const setState = (open: boolean) => {
+    menu.inert = !open;
     menu.classList.toggle('open', open);
     menu.setAttribute('aria-hidden', String(!open));
     header.classList.toggle('is-menu-open', open);
@@ -93,6 +94,7 @@ export function initMobileMenu() {
     fitting = false;
   };
 
+  bar.querySelector('[data-lang-trigger]')?.addEventListener('click', () => setState(false), { signal });
   toggle.addEventListener('click', () => setState(!menu.classList.contains('open')), { signal });
   menu.querySelectorAll('a').forEach((link) => {
     link.addEventListener('click', () => setState(false), { signal });
@@ -101,7 +103,10 @@ export function initMobileMenu() {
   window.addEventListener(
     'keydown',
     (event) => {
-      if (event.key === 'Escape') setState(false);
+      if (event.key === 'Escape' && menu.classList.contains('open')) {
+        setState(false);
+        toggle.focus();
+      }
     },
     { signal }
   );

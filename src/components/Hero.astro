@@ -1,194 +1,207 @@
 ---
-import type { Lang, Translations } from '../i18n/ui';
-import { getLocalizedPath } from '../i18n/ui';
+import { getLocalizedPath, type Lang, type Translations } from '../i18n/ui';
 import { getProjects } from '../lib/content';
-import Button from './ui/Button.astro';
+import AppPhone from './AppPhone.astro';
 
-interface Props {
-  lang: Lang;
-  t: Translations;
-}
-
+interface Props { lang: Lang; t: Translations }
 const { lang, t } = Astro.props;
 const projects = await getProjects(lang);
-const featured = projects.find((p) => p.data.pageSlug === 'fasgo') ?? projects[0];
-const bySlug = (slug: string) => projects.find((p) => p.data.pageSlug === slug);
-// Store screenshots fanned behind the glass cards: centre, left, right
-const shots = [bySlug('yubomarket'), bySlug('tmschool'), bySlug('onefin')]
-  .filter((p) => p && p.data.screenshots.length)
-  .map((p) => ({ src: p!.data.screenshots[0], title: p!.data.title }));
+const apps = ['pitgo', 'yubomarket', 'fasgo', 'onefin', 'tmschool']
+  .flatMap(slug => projects.filter(p => p.data.pageSlug === slug));
+const center = Math.floor(apps.length / 2);
 ---
-
-<section id="hero" class="relative overflow-hidden pt-28 pb-16 md:pt-36 lg:flex lg:min-h-[88svh] lg:items-center lg:pb-20">
-  <div class="shell relative z-10 grid w-full items-center gap-12 lg:grid-cols-[1.05fr_1fr] lg:gap-10">
-    <div class="flex flex-col items-start">
-      <span
-        class="inline-flex items-center gap-2 rounded-full bg-accent-soft px-3.5 py-1.5 text-[0.75rem] font-semibold text-accent-deep"
-      >
-        <span class="relative flex h-1.5 w-1.5">
-          <span
-            class="absolute inline-flex h-full w-full rounded-full bg-accent"
-            style="animation: pulse-ring 2.4s ease-out infinite"></span>
-          <span class="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent"></span>
-        </span>
-        {t.hero.badge}
-      </span>
-
-      <h1 class="display mt-6 text-[clamp(2.3rem,1.3rem+3vw,3.7rem)] leading-[1.06] text-ink">
-        {t.hero.title}{' '}
-        <span class="accent-text">{t.hero.titleHighlight}</span>
-      </h1>
-
-      <p class="lede mt-6 max-w-xl">
-        {t.hero.subtitle}
-      </p>
-
-      <div class="mt-9 flex flex-wrap items-center gap-3">
-        <Button href="#contact" variant="primary" size="lg" class="group max-sm:!whitespace-normal">
-          {t.hero.ctaPrimary}
-          <svg
-            class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <path d="M5 12h13M13 6l6 6-6 6"></path>
-          </svg>
-        </Button>
-        <Button href={getLocalizedPath('/services/partnership', lang)} variant="soft" size="lg" class="max-sm:!whitespace-normal">
-          {t.hero.ctaSecondary}
-        </Button>
-      </div>
-
-      <ul class="mt-12 flex flex-wrap gap-x-7 gap-y-2 text-sm font-semibold text-faint" aria-label={t.trust.title}>
-        {projects.slice(0, 5).map((p) => <li>{p.data.title}</li>)}
-      </ul>
+<section id="hero">
+  <div class="shell">
+    <h1>{t.hero.title} <span>{t.hero.titleHighlight}</span></h1>
+    <p>{t.hero.subtitle}</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="#contact">{t.hero.ctaPrimary} <span aria-hidden="true">↗</span></a>
+      <a class="btn crystal" href={getLocalizedPath('/services/partnership', lang)}>{t.hero.ctaSecondary}</a>
     </div>
+  </div>
 
-    <div class="hero-visual relative mx-auto h-[26rem] w-full max-w-[34rem] sm:h-[30rem] lg:h-[34rem]" aria-hidden="true">
-      <span class="blob blob-green" style="width:85%;aspect-ratio:1;left:8%;top:-6%"></span>
-      <span class="blob blob-lime" style="width:60%;aspect-ratio:1;right:-12%;top:40%"></span>
-      <span class="blob blob-mint" style="width:55%;aspect-ratio:1;left:-10%;top:45%"></span>
-
-      {
-        shots.map((shot, i) => (
-          <img
-            class:list={['hero-shot', `hero-shot-${i}`]}
-            src={shot.src}
-            alt=""
-            width="690"
-            height="1496"
-            decoding="async"
-            fetchpriority={i === 0 ? 'high' : 'low'}
-            loading={i === 0 ? 'eager' : 'lazy'}
-          />
-        ))
-      }
-
-      <div class="glass hero-card hero-card-project">
-        <span class="hero-card-kicker">{featured.data.title}</span>
-        <b>{featured.data.highlight}</b>
-        <span class="hero-card-line"></span>
-        <span class="hero-card-line" style="width:70%"></span>
-      </div>
-
-      <div class="glass hero-card hero-card-stat">
-        <b class="tabular">30K+</b>
-        <span>{t.common.downloads}</span>
-      </div>
+  <div class="showroom">
+    <div class="phones">
+      {apps.map(({data},i) => (
+        <a href={getLocalizedPath('/projects/'+data.pageSlug,lang)} class="phone"
+          aria-label={t.common.viewProject + ' · ' + data.title} data-position={i-center}>
+          <AppPhone slug={data.pageSlug} />
+        </a>
+      ))}
+    </div>
+    <div class="dock crystal" role="group" aria-label={t.nav.ourWork}>
+      {apps.map(({data},i) => (
+        <button type="button" aria-pressed={i===center ? 'true' : 'false'} aria-label={data.title} title={data.title}>
+          <img src={data.icon} alt="" width="54" height="54" />
+        </button>
+      ))}
+    </div>
+    <div class="caption" aria-live="polite">
+      {apps.map(({data},i) => (
+        <a href={getLocalizedPath('/projects/'+data.pageSlug,lang)} hidden={i!==center}>
+          <strong>{data.title}</strong> · {data.category} <span aria-hidden="true">↗</span>
+        </a>
+      ))}
     </div>
   </div>
 </section>
 
+<script>
+  const room = document.querySelector<HTMLElement>('.showroom');
+  if (room) {
+    const phones = room.querySelectorAll<HTMLElement>('.phone');
+    const controls = room.querySelectorAll('button');
+    const links = room.querySelectorAll<HTMLElement>('.caption a');
+    const count = controls.length;
+    const middle = Math.floor(count / 2);
+    let selected = middle;
+    function select(index: number) {
+      selected = (index + count) % count;
+      controls.forEach((control, i) => {
+        control.setAttribute('aria-pressed', String(i === selected));
+        links[i].hidden = i !== selected;
+        phones[i].dataset.position = String((i - selected + middle + count) % count - middle);
+      });
+    }
+    controls.forEach((control, i) => {
+      control.addEventListener('click', () => select(i));
+      control.addEventListener('keydown', e => {
+        if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+        e.preventDefault();
+        select(i + (e.key === 'ArrowRight' ? 1 : -1));
+        controls[selected].focus();
+      });
+    });
+    let x = 0, y = 0;
+    room.addEventListener('touchstart', e => {
+      x = e.touches[0].clientX;
+      y = e.touches[0].clientY;
+    }, { passive: true });
+    room.addEventListener('touchend', e => {
+      const dx = e.changedTouches[0].clientX - x;
+      const dy = e.changedTouches[0].clientY - y;
+      if (Math.abs(dx) > Math.max(48, Math.abs(dy))) select(selected + (dx < 0 ? 1 : -1));
+    });
+  }
+</script>
+
 <style>
-  .hero-shot {
+  #hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding-top: clamp(8.4rem,16svh,10rem);
+    text-align: center;
+    background: #dffbf6 url('/images/liquid.webp') center / 100% 100% no-repeat;
+  }
+  #hero::before {
+    content: '';
     position: absolute;
-    top: 3%;
-    width: 42%;
-    max-width: 14rem;
-    aspect-ratio: 690 / 1496;
-    object-fit: cover;
-    border-radius: 1.6rem;
-    box-shadow: 0 34px 60px -30px rgba(0, 0, 0, 0.45);
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(ellipse 54% 50% at 50% 26%,#ffffffed,transparent),
+      linear-gradient(0deg,white,transparent 19%);
   }
-
-  .hero-shot-0 {
-    left: 50%;
-    z-index: 2;
-    transform: translateX(-50%);
+  h1 {
+    font: 750 clamp(3.3rem,5.7vw,5.7rem)/1.015 var(--font-sans);
+    letter-spacing: -.065em;
+    margin: auto;
+    max-width: 12.5em;
+    color: #10211f;
   }
-
-  .hero-shot-1 {
-    left: 6%;
-    top: 10%;
-    transform: rotate(-7deg) scale(0.88);
-    opacity: 0.95;
+  h1 span {
+    background: linear-gradient(115deg,#087353,#00a683 58%,#087694);
+    background-clip: text;
+    color: transparent;
   }
-
-  .hero-shot-2 {
-    right: 6%;
-    top: 10%;
-    transform: rotate(7deg) scale(0.88);
-    opacity: 0.95;
+  p {
+    max-width: 36rem;
+    margin: 1.2rem auto 0;
+    color: #364e50;
+    font-size: clamp(1rem,1.42vw,1.28rem);
+    line-height: 1.45;
+    text-wrap: balance;
   }
-
-  .hero-card {
+  .actions { margin: 1.55rem auto 0; display: flex; justify-content: center; gap: .8rem; flex-wrap: wrap; }
+  .btn { padding: .9rem 1.55rem; }
+  .btn-primary {
+    background: linear-gradient(#099369,#006c50);
+    box-shadow: inset 0 1px 2px #ffffff91,0 6px 15px -6px #007b5e83;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .crystal {
+    background: linear-gradient(145deg,#ffffff8c,#ffffff36);
+    backdrop-filter: blur(22px) saturate(155%);
+    -webkit-backdrop-filter: blur(22px) saturate(155%);
+    border: 1px solid #ffffffcc;
+    box-shadow: inset 0 1px 2px white,inset 0 -2px 3px #ffffff80,0 8px 24px -8px #143c4955;
+  }
+  .showroom { position: relative; margin: 2.8rem auto 0; touch-action: pan-y pinch-zoom; }
+  .phones {
+    position: relative;
+    width: min(82vw, 66rem);
+    height: clamp(19rem,27vw,23rem);
+    margin: auto;
+  }
+  .phone {
+    position: absolute;
+    width: 23%;
+    left: 38.5%;
     z-index: 3;
+    transition: transform .65s cubic-bezier(.2,.78,.18,1), translate .3s;
+    filter: drop-shadow(0 14px 22px #0a353928);
+  }
+  .phone[data-position="-1"] { transform: translate(-85%,8%) rotate(-7deg) scale(.94); z-index: 2; }
+  .phone[data-position="1"] { transform: translate(85%,8%) rotate(7deg) scale(.94); z-index: 2; }
+  .phone[data-position="-2"] { transform: translate(-154%,20%) rotate(-14deg) scale(.84); z-index: 1; }
+  .phone[data-position="2"] { transform: translate(154%,20%) rotate(14deg) scale(.84); z-index: 1; }
+  .phone:hover, .phone:focus-visible { translate: 0 -3%; }
+  .phone:focus-visible { z-index: 4; }
+  .showroom::after {
     position: absolute;
-    display: grid;
-    gap: 0.5rem;
-    padding: 1.1rem 1.2rem;
-    border-radius: 1.4rem;
-    color: var(--c-muted);
-    font-size: 0.85rem;
+    content: '';
+    inset: auto 0 0;
+    height: 45%;
+    background: linear-gradient(transparent,white 82%);
+    z-index: 4;
+    pointer-events: none;
   }
-
-  .hero-card b {
-    color: var(--c-text);
-    font-family: var(--font-display);
-    font-weight: 600;
-    letter-spacing: -0.02em;
+  .dock {
+    display: inline-flex;
+    position: relative;
+    z-index: 5;
+    border-radius: 2rem;
+    gap: .7rem;
+    padding: .75rem;
+    background: linear-gradient(130deg,#ffffff85,#e2fdf97a);
   }
-
-  .hero-card-project {
-    left: 0;
-    bottom: 10%;
-    width: min(15rem, 55%);
+  button {
+    padding: 4px;
+    border-radius: 26%;
+    transition: transform .35s var(--ease);
+    cursor: pointer;
   }
-
-  .hero-card-project b {
-    font-size: 1rem;
-    line-height: 1.25;
+  button img { display: block; border-radius: 24%; box-shadow: 0 3px 8px #12373b26; }
+  button[aria-pressed=true] { background: white; box-shadow: 0 5px 13px #0d43413b; transform: translateY(-12%); }
+  button:hover { transform: translateY(-15%) scale(1.06); }
+  .caption { padding: 1rem 0 1.5rem; position: relative; z-index: 5; }
+  .caption a { padding: .7rem; color: #364e50; }
+  .caption strong, .caption span { color: var(--c-accent-deep); }
+  @media(max-width: 1023px) {
+    .phones { width: min(112vw,56rem); left: 50%; margin: 0; transform: translateX(-50%); height: 33vw; }
+    .phone { width: 24%; left: 38%; }
   }
-
-  .hero-card-kicker {
-    font-size: 0.7rem;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--c-accent-deep);
-  }
-
-  .hero-card-line {
-    height: 0.4rem;
-    border-radius: 1rem;
-    background: rgba(29, 29, 31, 0.12);
-  }
-
-  .hero-card-stat {
-    right: 0;
-    bottom: 4%;
-    background: rgba(255, 255, 255, 0.72);
-    gap: 0.25rem;
-    min-width: 9rem;
-  }
-
-  .hero-card-stat b {
-    font-size: 2.4rem;
-    line-height: 1;
-    color: var(--c-accent);
+  @media(max-width: 680px) {
+    #hero { padding-top: 6.9rem; background-size: 150% 100%; }
+    h1 { font-size: clamp(2.15rem,9.8vw,3.4rem); max-width: 11em; }
+    p { margin-top: 1rem; max-width: 25rem; font-size: .98rem; }
+    .actions { margin-top: 1.25rem; gap: .55rem; }
+    .btn { padding: .8rem .95rem; font-size: .85rem; gap: .35rem; }
+    .showroom { margin-top: 2.1rem; }
+    .phones { width: 152vw; height: 53vw; }
+    .phone[data-position="-2"], .phone[data-position="2"] { visibility: hidden; }
+    .dock { gap: .3rem; padding: .5rem; border-radius: 1.5rem; }
+    button img { width: clamp(36px,10vw,48px); }
+    .caption { font-size: .9rem; }
   }
 </style>

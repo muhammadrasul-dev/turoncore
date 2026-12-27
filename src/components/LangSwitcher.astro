@@ -26,7 +26,7 @@ const languageNames: Record<Lang, string> = {
   <button
     type="button"
     class="flex items-center gap-2 rounded-full bg-inset-2 px-3 py-2 text-sm font-medium text-ink transition-[padding,background-color,color] duration-500 hover:bg-accent-soft hover:text-accent"
-    aria-label="Select language"
+    aria-label={lang.toUpperCase() + ' · ' + { uz: 'Tilni tanlash', ru: 'Выбрать язык', en: 'Select language' }[lang]}
     aria-expanded="false"
     data-lang-trigger
   >
@@ -48,7 +48,7 @@ const languageNames: Record<Lang, string> = {
 
   <div
     class="absolute right-0 top-full z-50 mt-2 w-48 origin-top-right scale-95 opacity-0 pointer-events-none rounded-2xl bg-surface p-2 shadow-2xl border border-hairline/30 backdrop-blur-xl transition-all duration-300"
-    data-lang-menu
+    data-lang-menu inert
   >
     {
       languages.map(({ code }) => {

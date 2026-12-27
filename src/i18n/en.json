@@ -71,17 +71,17 @@
   },
   "hero": {
     "badge": "TuronCore — Mobile Development Partner",
-    "title": "Entrust your mobile product",
-    "titleHighlight": "to a team you can trust.",
+    "title": "We build mobile apps",
+    "titleHighlight": "from idea to launch.",
     "typewriterPhrases": [
       "Development Partner",
       "for Businesses & Startups",
       "for IT Companies & Agencies",
       "Building Products That Scale"
     ],
-    "subtitle": "We build mobile apps for businesses. For IT companies, we help scale their projects with a reliable mobile development team.",
+    "subtitle": "We create iOS and Android apps for businesses and join software companies as their mobile team.",
     "ctaPrimary": "Discuss the project",
-    "ctaSecondary": "IT company? Let's partner",
+    "ctaSecondary": "IT partnerships",
     "assemble": {
       "labels": {
         "payment": "Payment system",
@@ -102,7 +102,7 @@
   },
   "whatWeDo": {
     "eyebrow": "What We Do",
-    "title": "Three ways we help you succeed",
+    "title": "How can we help?",
     "subtitle": "Whether you need a product built, a development partner, or a team to scale — we have the right model.",
     "items": [
       {
@@ -130,8 +130,8 @@
   },
   "mobileExpertise": {
     "eyebrow": "Expertise",
-    "title": "Mobile Development Is Our Core",
-    "subtitle": "We focus on delivering results — not just listing technologies. Here's what we build and solve.",
+    "title": "Mobile capabilities",
+    "subtitle": "From testing your idea to improving performance and publishing your app.",
     "capabilities": [
       "Android Development",
       "iOS Development",
@@ -243,8 +243,9 @@
     ]
   },
   "portfolio": {
+    "all": "All projects",
     "eyebrow": "Our Work",
-    "title": "Projects we've built",
+    "title": "Selected projects",
     "subtitle": "Real products with measurable results across fintech, logistics, education, and e-commerce",
     "comingSoon": "Coming Soon",
     "inProcess": "In process",
@@ -289,6 +290,7 @@
     "yaqintv": "Media & Streaming"
   },
   "contact": {
+    "phoneHint": "Enter 9 digits after +998.",
     "eyebrow": "Contact",
     "title": "Let's get in touch",
     "subtitle": "Tell us about your project, partnership, or technical need. We'll find the right solution together.",

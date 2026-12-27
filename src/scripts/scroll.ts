@@ -58,7 +58,7 @@ function scrollToTop(onComplete: () => void) {
 }
 
 function scrollToHash(href: string) {
-  const target = document.querySelector(href);
+  const target = document.getElementById(href.slice(1));
   if (!target) return false;
 
   const top = (target as HTMLElement).getBoundingClientRect().top + window.scrollY - headerOffset();
@@ -71,9 +71,11 @@ function scrollToHash(href: string) {
       easing: easeOutCubic,
     });
   } else {
-    window.scrollTo({ top, behavior: 'smooth' });
+    window.scrollTo({ top, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
   }
 
+  if (target.tabIndex < 0 && !target.hasAttribute('tabindex')) target.tabIndex = -1;
+  target.focus({ preventScroll: true });
   history.pushState(null, '', href);
   return true;
 }

@@ -1,14 +1,14 @@
 {
   "meta": {
     "title": "Mobil ilova ishlab chiqish Toshkent | Flutter, iOS, Android — TuronCore",
-    "description": "Toshkentda mobil ilova ishlab chiqish: iOS, Android va Flutter. Bizneslar uchun mahsulot, IT kompaniyalar uchun white-label va dedicated jamoa. MVP 4–6 haftada.",
+    "description": "Toshkentda mobil ilova ishlab chiqish: iOS, Android va Flutter. Bizneslar uchun mahsulot, IT kompaniyalar uchun white-label xizmatlari va ajratilgan jamoa. MVP 4–6 haftada.",
     "keywords": "TuronCore, turoncore, mobil dasturlash hamkori, mobil ilova ishlab chiqish, iOS, Android, Flutter, mobil mahsulot, IT hamkorlik, white-label, dedicated team, Toshkent, O'zbekiston",
     "imageAlt": "TuronCore mobil dasturlash hamkori logotipi",
     "serviceName": "Mobil mahsulot ishlab chiqish va mobil dasturlash hamkorligi",
     "serviceTypes": [
       "Mobil mahsulot ishlab chiqish",
       "Mobil dasturlash hamkorligi",
-      "Dedicated mobil jamoa",
+      "Loyihangizga ajratilgan mobil jamoa",
       "Mahsulot discovery va konsalting",
       "Web va qo'llab-quvvatlovchi tizimlar"
     ],
@@ -71,17 +71,17 @@
   },
   "hero": {
     "badge": "TuronCore — mobil dasturlash hamkori",
-    "title": "Mobil mahsulotingizni",
-    "titleHighlight": "ishonchli jamoaga topshiring.",
+    "title": "G‘oyangizni",
+    "titleHighlight": "mobil ilovaga aylantiramiz.",
     "typewriterPhrases": [
       "dasturlash hamkoringiz",
       "bizneslar va startaplar uchun",
       "IT kompaniyalar va agentliklar uchun",
       "o'sadigan mahsulotlar yaratamiz"
     ],
-    "subtitle": "Bizneslar uchun mobil ilovalar yaratamiz. IT kompaniyalarga esa loyihalarini ishonchli mobile development jamoasi bilan kengaytirishga yordam beramiz.",
+    "subtitle": "Bizneslar uchun iOS va Android ilovalarini ishlab chiqamiz. IT kompaniyalarga mobil jamoa sifatida qo‘shilamiz.",
     "ctaPrimary": "Loyihani muhokama qilish",
-    "ctaSecondary": "IT kompaniyamisiz? Hamkorlik",
+    "ctaSecondary": "IT hamkorlik",
     "assemble": {
       "labels": {
         "payment": "To'lov tizimi",
@@ -102,7 +102,7 @@
   },
   "whatWeDo": {
     "eyebrow": "Nima qilamiz",
-    "title": "Muvaffaqiyat uchun uch yo'nalish",
+    "title": "Qanday yordam bera olamiz?",
     "subtitle": "Mahsulot kerak bo'lsa, hamkor kerak bo'lsa yoki jamoa kerak bo'lsa — to'g'ri model bizda bor.",
     "items": [
       {
@@ -121,7 +121,7 @@
       },
       {
         "label": "Jamoa",
-        "title": "Dedicated mobil jamoa",
+        "title": "Loyihangizga ajratilgan mobil jamoa",
         "description": "Biznesingiz kengayganda tajribali mobil dasturlash jamoasini taqdim etamiz.",
         "cta": "Jamoangizni tuzing",
         "slug": "dedicated-team"
@@ -130,8 +130,8 @@
   },
   "mobileExpertise": {
     "eyebrow": "Ekspertiza",
-    "title": "Mobil dasturlash — bizning asosiy yo'nalishimiz",
-    "subtitle": "Biz natija beramiz — faqat texnologiyalar ro'yxatini ko'rsatmaymiz. Mana nima yaratamiz va hal qilamiz.",
+    "title": "Mobil ilovangiz uchun",
+    "subtitle": "G‘oyani tekshirishdan tortib, mavjud ilovani tezlashtirish va do‘konlarga chiqarishgacha.",
     "capabilities": [
       "Android dasturlash",
       "iOS dasturlash",
@@ -179,10 +179,10 @@
       },
       {
         "title": "Texnik hamkorlik",
-        "description": "TuronCore kompaniyangiz bilan birgalikda dedicated mobil texnologiya hamkori sifatida ishlaydi."
+        "description": "TuronCore kompaniyangiz bilan birgalikda mobil dasturlash bo‘yicha doimiy hamkor sifatida ishlaydi."
       },
       {
-        "title": "Dedicated mobil jamoa",
+        "title": "Loyihangizga ajratilgan mobil jamoa",
         "description": "Loyihangiz ehtiyojlariga mos tajribali mobil jamoa taqdim etamiz."
       }
     ],
@@ -243,8 +243,9 @@
     ]
   },
   "portfolio": {
+    "all": "Barcha loyihalar",
     "eyebrow": "Ishlarimiz",
-    "title": "Yaratgan loyihalarimiz",
+    "title": "Tanlangan loyihalar",
     "subtitle": "Fintex, logistika, ta'lim va e-commerce sohalarida o'lchanadigan natijalar",
     "comingSoon": "Tez orada",
     "inProcess": "Jarayonda",
@@ -280,9 +281,10 @@
     "yaqintv": "Media va striming"
   },
   "contact": {
+    "phoneHint": "+998 dan keyin 9 ta raqam kiriting.",
     "eyebrow": "Bog'lanish",
     "title": "Keling, bog'lanamiz",
-    "subtitle": "Loyihangiz, hamkorlik yoki texnik ehtiyojingiz haqida bizga yozing. Siz uchun eng to'g'ri yechimni birgalikda topamiz.",
+    "subtitle": "Loyihangiz haqida qisqacha yozing yoki biz bilan bevosita bog‘laning.",
     "form": {
       "name": "Ismingiz",
       "phone": "Telefon raqamingiz",
@@ -291,7 +293,7 @@
       "interestOptions": [
         "Mobil mahsulot ishlab chiqish",
         "Mobil dasturlash hamkorligi",
-        "Ajratilgan mobil jamoa",
+        "Loyihangizga ajratilgan mobil jamoa",
         "Web va qo'llab-quvvatlovchi tizimlar",
         "Mahsulot discovery va konsalting",
         "Hali aniq emas"
@@ -380,7 +382,7 @@
       { "value": "Mobile App Development", "label": "Mobil ilova ishlab chiqish" },
       { "value": "Web Development", "label": "Veb-dasturlash" },
       { "value": "Existing Product Development", "label": "Mavjud mahsulotni rivojlantirish" },
-      { "value": "Dedicated Mobile Team", "label": "Ajratilgan mobil jamoa" },
+      { "value": "Dedicated Mobile Team", "label": "Loyihangizga ajratilgan mobil jamoa" },
       { "value": "B2B Partnership", "label": "B2B hamkorlik" },
       { "value": "Technical Consulting", "label": "Texnik konsultatsiya" },
       { "value": "Other", "label": "Boshqa" }
@@ -423,7 +425,7 @@
       },
       {
         "q": "IT kompaniyalar bilan ishlaysizmi?",
-        "a": "Ha. White-label dasturlash, texnik hamkorlik va dedicated mobil jamoalar orqali IT kompaniyalar bilan ishlaymiz."
+        "a": "Ha. White-label dasturlash, texnik hamkorlik va loyihaga ajratilgan mobil jamoalar orqali IT kompaniyalar bilan ishlaymiz."
       },
       {
         "q": "Mavjud dasturlash jamoamiz bilan ishlashingiz mumkinmi?",
@@ -442,7 +444,7 @@
   "pages": {
     "servicesTitle": "Xizmatlar",
     "servicesSeoTitle": "Mobil ilova va dasturlash xizmatlari Toshkent | TuronCore",
-    "servicesSeoDescription": "Toshkentda mobil ilova ishlab chiqish, white-label hamkorlik, dedicated jamoa, MVP discovery va web tizimlar. iOS, Android, Flutter.",
+    "servicesSeoDescription": "Toshkentda mobil ilova ishlab chiqish, white-label hamkorlik, ajratilgan jamoa, MVP discovery va web tizimlar. iOS, Android, Flutter.",
     "servicesLead": "Biznes va IT kompaniyalar uchun aniq xizmat modellari — mahsulot, hamkorlik yoki jamoa.",
     "projectsTitle": "Loyihalar",
     "projectsSeoTitle": "Mobil ilova loyihalari | TuronCore portfolio",

@@ -29,10 +29,37 @@ function readValue(form: HTMLFormElement, name: string) {
   return '';
 }
 
-function withUzPhone(phone: string) {
-  const compact = phone.replace(/\s/g, '');
-  if (!compact || compact.startsWith('+998') || compact.startsWith('998')) return phone;
-  return `+998 ${phone}`;
+export function bindContactFields(form: HTMLFormElement, signal?: AbortSignal) {
+  const phone = form.querySelector<HTMLInputElement>('input[name="phone"]');
+  const hint = form.querySelector<HTMLElement>('[data-phone-hint]');
+  if (!phone) return;
+
+  const normalize = () => {
+    const digits = phone.value.replace(/\D/g, '');
+    const local = digits.replace(/^998(?=\d{9}$)/, '');
+    if (phone.value !== local) phone.value = local;
+    phone.removeAttribute('aria-invalid');
+    if (hint) hint.hidden = true;
+  };
+  phone.addEventListener('input', normalize, { signal });
+}
+
+export function validateLeadForm(form: HTMLFormElement) {
+  const invalid = form.querySelector<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>(
+    'input:invalid, select:invalid, textarea:invalid'
+  );
+  if (!invalid) return true;
+
+  // Use the translated phone hint instead of a browser tooltip covering it.
+  const hint = form.querySelector<HTMLElement>('[data-phone-hint]');
+  if (invalid.name === 'phone' && hint) {
+    invalid.setAttribute('aria-invalid', 'true');
+    hint.hidden = false;
+    invalid.focus();
+    hint.scrollIntoView({ block: 'nearest' });
+    return false;
+  }
+  return invalid.reportValidity();
 }
 
 export function readLeadForm(form: HTMLFormElement, source: LeadSource): LeadPayload {
@@ -49,7 +76,7 @@ export function readLeadForm(form: HTMLFormElement, source: LeadSource): LeadPay
   };
 
   if ((source === 'modal' || source === 'contact') && lead.phone) {
-    lead.phone = withUzPhone(lead.phone);
+    lead.phone = `+998 ${lead.phone}`;
   }
 
   return lead;
@@ -86,19 +113,11 @@ export function bindLeadForm(
   form.dataset.bound = '1';
   let timer: number | undefined;
 
-  const phoneInput = form.querySelector('input[name="phone"]') as HTMLInputElement | null;
-  if (phoneInput) {
-    phoneInput.addEventListener('input', () => {
-      phoneInput.value = phoneInput.value.replace(/\D/g, '').slice(0, 9);
-    });
-  }
+  if (source === 'contact') bindContactFields(form);
 
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
-    if (!form.checkValidity()) {
-      form.reportValidity();
-      return;
-    }
+    if (!validateLeadForm(form)) return;
 
     const submitBtn = form.querySelector('[type="submit"]') as HTMLButtonElement | null;
     if (submitBtn) submitBtn.disabled = true;
@@ -109,11 +128,13 @@ export function bindLeadForm(
       await submitLead(readLeadForm(form, source));
       markLeadSubmitted();
       successEl?.classList.remove('opacity-0');
+      successEl?.scrollIntoView({ block: 'nearest' });
       form.reset();
       window.clearTimeout(timer);
       timer = window.setTimeout(() => successEl?.classList.add('opacity-0'), 5000);
     } catch {
       errorEl?.classList.remove('opacity-0');
+      errorEl?.scrollIntoView({ block: 'nearest' });
     } finally {
       if (submitBtn) submitBtn.disabled = false;
     }

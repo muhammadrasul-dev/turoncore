@@ -34,6 +34,7 @@ const INTEREST_CATEGORY: Record<string, string> = {
   'Партнёрство в мобильной разработке': 'C — B2B Partnership',
   'Dedicated mobile team': 'D — Dedicated Team',
   'Dedicated mobil jamoa': 'D — Dedicated Team',
+  'Loyihangizga ajratilgan mobil jamoa': 'D — Dedicated Team',
   'Ajratilgan mobil jamoa': 'D — Dedicated Team',
   'Выделенная мобильная команда': 'D — Dedicated Team',
   'Web and supporting systems': 'A — New Product',
@@ -97,6 +98,9 @@ export function isSpam(lead: LeadPayload) {
 }
 
 export function isValidLead(lead: LeadPayload) {
+  if (lead.source === 'contact' || lead.source === 'modal') {
+    if (!/^(?:\+998 ?)?\d{9}$/.test(lead.phone ?? '')) return false;
+  }
   if (lead.source === 'contact') {
     return Boolean(lead.name && lead.phone && lead.interest && lead.message);
   }

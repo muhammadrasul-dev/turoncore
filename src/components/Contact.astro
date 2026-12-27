@@ -12,6 +12,7 @@ const { t, asPage = false } = Astro.props;
 
 const contactItems = [
   {
+    quick: true,
     label: t.contact.info.phone,
     value: t.contact.placeholders.phone,
     href: `tel:${t.contact.placeholders.phone.replace(/\s/g, '')}`,
@@ -24,6 +25,7 @@ const contactItems = [
     path: 'M3.5 7.5 10.9 12c.7.4 1.5.4 2.2 0l7.4-4.5M4.5 19h15a1.5 1.5 0 0 0 1.5-1.5v-11A1.5 1.5 0 0 0 19.5 5h-15A1.5 1.5 0 0 0 3 6.5v11A1.5 1.5 0 0 0 4.5 19Z',
   },
   {
+    quick: true,
     label: t.contact.info.telegram,
     value: t.contact.placeholders.telegram,
     href: `https://t.me/${t.contact.placeholders.telegram.replace('@', '')}`,
@@ -49,7 +51,7 @@ const contactItems = [
 
   <div class="shell relative">
     <div class="surface reveal overflow-hidden p-7 md:p-12 lg:p-16">
-      <div class="grid gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
+      <div class="grid grid-cols-1 gap-6 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
         <div>
           {
             !asPage && (
@@ -61,13 +63,13 @@ const contactItems = [
             )
           }
 
-          <ul class:list={['space-y-2', asPage ? 'mt-0' : 'mt-10']}>
+          <ul class:list={['contact-list lg:space-y-2', asPage ? 'mt-0' : 'mt-5 lg:mt-10']}>
             {
               contactItems.map((item) => {
                 // The address has nowhere to link to, so it renders as plain text
                 const Tag = item.href ? 'a' : 'div';
                 return (
-                <li>
+                <li class:list={{"hidden lg:block": !item.quick}}>
                   <Tag
                     href={item.href ?? undefined}
                     class="group flex items-center gap-4 rounded-2xl px-3 py-3 transition-colors duration-300 hover:bg-accent-soft"
@@ -103,9 +105,9 @@ const contactItems = [
           </ul>
         </div>
 
-        <form id="contact-form" class="relative flex flex-col gap-4" novalidate>
+        <form id="contact-form" class="relative min-w-0 flex flex-col gap-4" novalidate>
           <input type="text" name="hp" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" aria-label="Leave empty" />
-          <div class="grid gap-4 sm:grid-cols-2">
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
               <label for="name" class="mb-2 block text-sm font-medium text-muted">
                 {t.contact.form.name}
@@ -114,6 +116,7 @@ const contactItems = [
                 type="text"
                 id="name"
                 name="name"
+                pattern=".*\S.*"
                 required
                 autocomplete="name"
                 placeholder={t.contact.form.namePlaceholder}
@@ -140,6 +143,8 @@ const contactItems = [
                   type="tel"
                   id="phone"
                   name="phone"
+                  pattern="[0-9]{9}"
+                  aria-describedby="contact-phone-hint"
                   required
                   autocomplete="tel"
                   inputmode="numeric"
@@ -147,6 +152,7 @@ const contactItems = [
                   class="phone-field-input"
                 />
               </label>
+              <p id="contact-phone-hint" data-phone-hint hidden class="mt-1 text-sm text-red-700" role="alert">{t.contact.phoneHint}</p>
             </div>
           </div>
 
@@ -214,15 +220,48 @@ const contactItems = [
             </p>
             <p
               id="form-error"
-              class="text-sm font-medium text-red-500 opacity-0 transition-opacity duration-500"
-              role="status"
+              class="text-sm font-medium text-red-700 opacity-0"
+              role="alert"
             >
               {t.contact.form.error}
             </p>
           </div>
         </form>
+        <ul class="grid gap-3 border-t border-hairline pt-5 text-sm lg:hidden">
+          {contactItems.filter(item => !item.quick).map(item => (
+            <li class="flex flex-wrap justify-between gap-2 break-words">
+              <span class="text-muted">{item.label}</span>
+              {item.href ? <a href={item.href} class="font-medium text-accent">{item.value}</a> : item.value}
+            </li>
+          ))}
+        </ul>
       </div>
     </div>
   </div>
 </section>
+<style>
+  #form-success, #form-error {
+    scroll-margin-block: 6rem 2rem;
+    background: var(--c-surface);
+    padding: .5rem .75rem;
+    border-radius: .75rem;
+  }
+  #contact-form select { text-overflow: ellipsis; }
+  #form-success.opacity-0, #form-error.opacity-0 { display: none; }
+  @media(max-width: 380px) {
+    #contact .surface { padding: 1.1rem; }
+    .eyebrow { display: none; }
+    .headline { margin-top: 0; }
+    .lede { margin-top: .65rem; font-size: .95rem; line-height: 1.45; }
+    .contact-list { margin-top: .75rem; }
+    #contact .contact-list a { padding-inline: .5rem; }
+  }
+  @media(max-width: 1023px) {
+    .contact-list { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .contact-list a { padding: .45rem .75rem; background: var(--c-accent-soft); gap: .4rem; }
+    .contact-list .tile { width: 1.5rem; height: 1.5rem; }
+    .contact-list .truncate { display: none; }
+    .contact-list .uppercase { color: var(--c-accent-deep); font-weight: 650; }
+  }
+</style>
 
