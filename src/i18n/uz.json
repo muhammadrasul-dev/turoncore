@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Mobil ilova ishlab chiqish Toshkent | Flutter, iOS, Android — TuronCore",
-    "description": "Toshkentda mobil ilova ishlab chiqish: iOS, Android va Flutter. Bizneslar uchun mahsulot, IT kompaniyalar uchun white-label va dedicated jamoa. MVP 4–6 haftada.",
+    "description": "Toshkentda mobil ilova ishlab chiqish: iOS, Android va Flutter. Bizneslar uchun mahsulot, IT kompaniyalar uchun white-label xizmatlari va ajratilgan jamoa. MVP 4–6 haftada.",
     "keywords": "TuronCore, turoncore, mobil dasturlash hamkori, mobil ilova ishlab chiqish, iOS, Android, Flutter, mobil mahsulot, IT hamkorlik, white-label, dedicated team, Toshkent, O'zbekiston",
     "imageAlt": "TuronCore mobil dasturlash hamkori logotipi",
     "serviceName": "Mobil mahsulot ishlab chiqish va mobil dasturlash hamkorligi",
@@ -179,7 +179,7 @@
       },
       {
         "title": "Texnik hamkorlik",
-        "description": "TuronCore kompaniyangiz bilan birgalikda dedicated mobil texnologiya hamkori sifatida ishlaydi."
+        "description": "TuronCore kompaniyangiz bilan birgalikda mobil dasturlash bo‘yicha doimiy hamkor sifatida ishlaydi."
       },
       {
         "title": "Loyihangizga ajratilgan mobil jamoa",
@@ -425,7 +425,7 @@
       },
       {
         "q": "IT kompaniyalar bilan ishlaysizmi?",
-        "a": "Ha. White-label dasturlash, texnik hamkorlik va dedicated mobil jamoalar orqali IT kompaniyalar bilan ishlaymiz."
+        "a": "Ha. White-label dasturlash, texnik hamkorlik va loyihaga ajratilgan mobil jamoalar orqali IT kompaniyalar bilan ishlaymiz."
       },
       {
         "q": "Mavjud dasturlash jamoamiz bilan ishlashingiz mumkinmi?",
@@ -444,7 +444,7 @@
   "pages": {
     "servicesTitle": "Xizmatlar",
     "servicesSeoTitle": "Mobil ilova va dasturlash xizmatlari Toshkent | TuronCore",
-    "servicesSeoDescription": "Toshkentda mobil ilova ishlab chiqish, white-label hamkorlik, dedicated jamoa, MVP discovery va web tizimlar. iOS, Android, Flutter.",
+    "servicesSeoDescription": "Toshkentda mobil ilova ishlab chiqish, white-label hamkorlik, ajratilgan jamoa, MVP discovery va web tizimlar. iOS, Android, Flutter.",
     "servicesLead": "Biznes va IT kompaniyalar uchun aniq xizmat modellari — mahsulot, hamkorlik yoki jamoa.",
     "projectsTitle": "Loyihalar",
     "projectsSeoTitle": "Mobil ilova loyihalari | TuronCore portfolio",

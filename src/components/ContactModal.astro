@@ -11,13 +11,9 @@ const { t } = Astro.props;
 ---
 
 <div id="contact-modal-root">
-<div
+<dialog
   id="contact-modal-backdrop"
   class="fixed inset-0 z-[100] flex items-end justify-center sm:items-center sm:p-4 md:p-6 bg-ink/45 sm:backdrop-blur-md opacity-0 pointer-events-none"
-  role="dialog"
-  aria-modal="true"
-  aria-hidden="true"
-  inert
   aria-labelledby="modal-title"
 >
   <div
@@ -103,7 +99,7 @@ const { t } = Astro.props;
 
         <div class="relative order-2 flex flex-col justify-center">
           <div
-            id="modal-success-screen"
+            id="modal-success-screen" tabindex="-1" aria-hidden="true"
             class="absolute inset-0 z-20 flex flex-col items-center justify-center rounded-2xl bg-bg-soft/95 px-4 text-center opacity-0 pointer-events-none transition-opacity duration-300"
           >
             <div class="mb-6 flex h-16 w-16 items-center justify-center rounded-full border border-accent/20 bg-accent-soft text-accent" id="modal-success-icon">
@@ -245,8 +241,8 @@ const { t } = Astro.props;
               </p>
               <p
                 id="modal-form-error"
-                class="text-center text-sm font-medium text-red-500 opacity-0 transition-opacity duration-300"
-                role="status"
+                hidden class="scroll-mb-6 text-center text-sm font-medium text-red-700"
+                role="alert"
               >
                 {t.modal.error}
               </p>
@@ -256,11 +252,19 @@ const { t } = Astro.props;
       </div>
     </div>
   </div>
-</div>
+</dialog>
 </div>
 
 <style>
+  #contact-modal-backdrop:not([open]) { display: none; }
+  #contact-modal-backdrop::backdrop { background: transparent; }
   #contact-modal-backdrop {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    color: inherit;
     transition: opacity 0.28s ease;
   }
 

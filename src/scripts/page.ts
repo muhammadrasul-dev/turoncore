@@ -48,6 +48,7 @@ function bindFloatingContact() {
   const setMenuOpen = (open: boolean) => {
     isOpen = open;
     toggleBtn.setAttribute('aria-expanded', String(open));
+    popup.inert = !open;
     popup.setAttribute('aria-hidden', String(!open));
     popup.classList.toggle('is-open', open);
   };

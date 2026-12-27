@@ -1,4 +1,4 @@
-import { bindContactFields, hasSubmittedLead, markLeadSubmitted, readLeadForm, submitLead } from './forms.ts';
+import { bindContactFields, hasSubmittedLead, markLeadSubmitted, readLeadForm, submitLead, validateLeadForm } from './forms.ts';
 
 const SESSION_KEY = 'tc-modal-shown';
 const LAST_SHOWN_KEY = 'tc-modal-last-shown';
@@ -51,7 +51,7 @@ function isContactFormActive() {
 }
 
 function bindContactModal() {
-  const backdrop = document.getElementById('contact-modal-backdrop');
+  const backdrop = document.querySelector<HTMLDialogElement>('#contact-modal-backdrop');
   const closeBtn = document.getElementById('contact-modal-close');
   const form = document.getElementById('contact-modal-form') as HTMLFormElement | null;
   const successScreen = document.getElementById('modal-success-screen');
@@ -110,9 +110,8 @@ function bindContactModal() {
 
     opened = true;
     backdrop.classList.add('open');
-    backdrop.setAttribute('aria-hidden', 'false');
-    backdrop.inert = false;
-    document.getElementById('floating-contact')?.setAttribute('hidden', '');
+    backdrop.showModal();
+    closeBtn.focus({ preventScroll: true });
     lockPage();
     storageSet(sessionStorage, SESSION_KEY, '1');
     storageSet(localStorage, LAST_SHOWN_KEY, String(Date.now()));
@@ -135,10 +134,9 @@ function bindContactModal() {
   }
 
   function closeModal() {
+    window.clearTimeout(successTimer);
     backdrop.classList.remove('open');
-    backdrop.setAttribute('aria-hidden', 'true');
-    backdrop.inert = true;
-    document.getElementById('floating-contact')?.removeAttribute('hidden');
+    backdrop.close();
     unlockPage();
     storageSet(sessionStorage, SESSION_KEY, '1');
   }
@@ -153,15 +151,26 @@ function bindContactModal() {
     { signal }
   );
 
-  window.addEventListener(
-    'keydown',
-    (e) => {
-      if (e.key === 'Escape' && backdrop.classList.contains('open')) {
-        closeModal();
-      }
-    },
-    { signal }
-  );
+  backdrop.addEventListener('cancel', (event) => {
+    event.preventDefault();
+    closeModal();
+  }, { signal });
+
+  // Wrap keyboard focus at both ends of the dialog.
+  backdrop.addEventListener('keydown', (event) => {
+    if (event.key !== 'Tab') return;
+    const controls = Array.from(backdrop.querySelectorAll<HTMLElement>(
+      'a[href], button:enabled, input:enabled, select:enabled, textarea:enabled'
+    )).filter(el => el.tabIndex >= 0 && !el.closest('[inert]') && el.getClientRects().length);
+    const first = controls[0];
+    const last = controls.at(-1);
+    if (!first || !last) return;
+    if (document.activeElement === successScreen ||
+        document.activeElement === (event.shiftKey ? first : last)) {
+      event.preventDefault();
+      (event.shiftKey ? last : first).focus();
+    }
+  }, { signal });
 
   if (form) {
     bindContactFields(form, signal);
@@ -170,39 +179,33 @@ function bindContactModal() {
       async (e) => {
         e.preventDefault();
 
-        if (!form.checkValidity()) {
-          form.reportValidity();
-          return;
-        }
+        if (!validateLeadForm(form)) return;
 
         const submitBtn = form.querySelector('[type="submit"]') as HTMLButtonElement | null;
         if (submitBtn) submitBtn.disabled = true;
-        errorEl?.classList.add('opacity-0');
+        if (errorEl) errorEl.hidden = true;
 
         try {
           await submitLead(readLeadForm(form, 'modal'));
           markLeadSubmitted();
         } catch {
-          errorEl?.classList.remove('opacity-0');
+          if (errorEl) {
+            errorEl.hidden = false;
+            errorEl.scrollIntoView({ block: 'nearest' });
+          }
           if (submitBtn) submitBtn.disabled = false;
           return;
         }
 
         if (submitBtn) submitBtn.disabled = false;
 
-        if (successScreen) {
-          successScreen.classList.remove('opacity-0', 'pointer-events-none');
-          successScreen.classList.add('opacity-100', 'pointer-events-auto');
+        if (successScreen && backdrop.open) {
           form.reset();
-
-          window.clearTimeout(successTimer);
-          successTimer = window.setTimeout(() => {
-            closeModal();
-            window.setTimeout(() => {
-              successScreen.classList.remove('opacity-100', 'pointer-events-auto');
-              successScreen.classList.add('opacity-0', 'pointer-events-none');
-            }, 300);
-          }, 4000);
+          form.inert = true;
+          successScreen.removeAttribute('aria-hidden');
+          successScreen.classList.remove('opacity-0', 'pointer-events-none');
+          successScreen.focus();
+          successTimer = window.setTimeout(closeModal, 4000);
         }
       },
       { signal }
@@ -236,10 +239,7 @@ function bindContactModal() {
     abort.abort();
     window.clearInterval(retryTimer);
     if (successTimer) window.clearTimeout(successTimer);
-    if (backdrop.classList.contains('open')) {
-      document.getElementById('floating-contact')?.removeAttribute('hidden');
-      unlockPage();
-    }
+    if (backdrop.open) closeModal();
   };
 }
 

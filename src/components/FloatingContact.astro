@@ -13,8 +13,6 @@ const contactHref = getLocalizedPath('/contact', lang);
 const telegramHref = `https://t.me/${t.footer.telegram.replace('@', '')}`;
 const instagramHref = `https://instagram.com/${t.contact.placeholders.instagram.replace('@', '')}`;
 const youtubeHref = 'https://youtube.com/@turoncore';
-const linkedinHref =
-  'https://www.linkedin.com/search/results/companies/?keywords=TuronCore&origin=SWITCH_SEARCH_VERTICAL';
 const emailHref = `mailto:${t.footer.email}`;
 const messagesDay = t.floating.messagesDay;
 const messagesEvening = t.floating.messagesEvening;
@@ -40,16 +38,7 @@ const messagesEvening = t.floating.messagesEvening;
     <a href={contactHref} class="contact-dock-cta">{t.floating.cta}</a>
 
     <div class="contact-dock-social">
-      <div id="contact-popup" role="menu" aria-hidden="true">
-        <a href={linkedinHref} target="_blank" rel="noopener noreferrer" role="menuitem">
-          <span class="contact-menu-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-              <rect x="2" y="2" width="20" height="20" rx="2" />
-              <path d="M8 11v5M8 8h.01M12 16v-5M16 16v-3.5c0-1.4-.8-2-2-2-1.2 0-1.7.7-2 1.2" stroke-linecap="round" />
-            </svg>
-          </span>
-          LinkedIn
-        </a>
+      <div id="contact-popup" inert role="menu" aria-hidden="true">
         <a href={youtubeHref} target="_blank" rel="noopener noreferrer" role="menuitem">
           <span class="contact-menu-icon contact-menu-icon--youtube" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="currentColor">

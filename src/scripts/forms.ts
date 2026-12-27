@@ -36,15 +36,30 @@ export function bindContactFields(form: HTMLFormElement, signal?: AbortSignal) {
 
   const normalize = () => {
     const digits = phone.value.replace(/\D/g, '');
-    phone.value = digits.replace(/^998(?=\d{9}$)/, '');
+    const local = digits.replace(/^998(?=\d{9}$)/, '');
+    if (phone.value !== local) phone.value = local;
     phone.removeAttribute('aria-invalid');
     if (hint) hint.hidden = true;
   };
   phone.addEventListener('input', normalize, { signal });
-  phone.addEventListener('invalid', () => {
-    phone.setAttribute('aria-invalid', 'true');
-    if (hint) hint.hidden = false;
-  }, { signal });
+}
+
+export function validateLeadForm(form: HTMLFormElement) {
+  const invalid = form.querySelector<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>(
+    'input:invalid, select:invalid, textarea:invalid'
+  );
+  if (!invalid) return true;
+
+  // Use the translated phone hint instead of a browser tooltip covering it.
+  const hint = form.querySelector<HTMLElement>('[data-phone-hint]');
+  if (invalid.name === 'phone' && hint) {
+    invalid.setAttribute('aria-invalid', 'true');
+    hint.hidden = false;
+    invalid.focus();
+    hint.scrollIntoView({ block: 'nearest' });
+    return false;
+  }
+  return invalid.reportValidity();
 }
 
 export function readLeadForm(form: HTMLFormElement, source: LeadSource): LeadPayload {
@@ -102,10 +117,7 @@ export function bindLeadForm(
 
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
-    if (!form.checkValidity()) {
-      form.reportValidity();
-      return;
-    }
+    if (!validateLeadForm(form)) return;
 
     const submitBtn = form.querySelector('[type="submit"]') as HTMLButtonElement | null;
     if (submitBtn) submitBtn.disabled = true;

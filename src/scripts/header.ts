@@ -37,6 +37,7 @@ export function initMobileMenu() {
   };
 
   const setState = (open: boolean) => {
+    menu.inert = !open;
     menu.classList.toggle('open', open);
     menu.setAttribute('aria-hidden', String(!open));
     header.classList.toggle('is-menu-open', open);

@@ -42,6 +42,12 @@ function bindLangListeners() {
     }
   });
 
+  document.addEventListener('focusin', (event) => {
+    if (event.target instanceof Element && !event.target.closest('[data-lang-dropdown]')) {
+      closeAllLangMenus();
+    }
+  });
+
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') {
       document.querySelector<HTMLElement>('[data-lang-trigger][aria-expanded="true"]')?.focus();

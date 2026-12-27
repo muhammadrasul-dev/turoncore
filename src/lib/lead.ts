@@ -34,6 +34,7 @@ const INTEREST_CATEGORY: Record<string, string> = {
   'Партнёрство в мобильной разработке': 'C — B2B Partnership',
   'Dedicated mobile team': 'D — Dedicated Team',
   'Dedicated mobil jamoa': 'D — Dedicated Team',
+  'Loyihangizga ajratilgan mobil jamoa': 'D — Dedicated Team',
   'Ajratilgan mobil jamoa': 'D — Dedicated Team',
   'Выделенная мобильная команда': 'D — Dedicated Team',
   'Web and supporting systems': 'A — New Product',
