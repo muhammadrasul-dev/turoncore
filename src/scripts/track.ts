@@ -1,6 +1,17 @@
 import { track } from '@vercel/analytics';
 
+import { goal } from './metrica.ts';
+
 let bound = false;
+
+export function trackEvent(name: string, target: string, params: Record<string, string>) {
+  goal(target, params);
+  try {
+    track(name, { page: location.pathname, ...params });
+  } catch {
+    // A blocked analytics provider must not turn a successful lead into an error.
+  }
+}
 
 // Name the outbound and contact links that can turn a visitor into a lead
 function classify(href: string): string | null {
@@ -24,7 +35,10 @@ export function initClickTracking() {
       if (!(anchor instanceof HTMLAnchorElement)) return;
       const name = classify(anchor.getAttribute('href') ?? '');
       if (!name) return;
-      track(name, { page: window.location.pathname, href: anchor.href.slice(0, 200) });
+      const placement = anchor.closest('section[id], header, footer, #floating-contact, dialog');
+      const source = placement?.id || placement?.localName || 'page';
+      const target = name.toLowerCase().replaceAll(' ', '_');
+      trackEvent(name, target, { source });
     },
     { capture: true },
   );

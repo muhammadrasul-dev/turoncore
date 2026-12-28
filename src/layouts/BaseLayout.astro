@@ -204,6 +204,7 @@ const jsonLd = {
       import { bindPage } from '../scripts/page.ts';
       import { initLangSwitchers } from '../scripts/lang.ts';
       import { initSmoothScroll } from '../scripts/scroll.ts';
+      import { initMetrica } from '../scripts/metrica.ts';
       import { initClickTracking } from '../scripts/track.ts';
       import { inject } from '@vercel/analytics';
 
@@ -212,6 +213,7 @@ const jsonLd = {
       bindPage();
       initLangSwitchers();
       inject();
+      initMetrica();
     </script>
   </body>
 </html>
