@@ -1,4 +1,5 @@
-import { track } from '@vercel/analytics';
+import { goal } from './metrica.ts';
+import { trackEvent } from './track.ts';
 import type { LeadPayload, LeadSource } from '../lib/lead';
 
 const LEAD_SUBMITTED_KEY = 'tc-lead-submitted';
@@ -30,6 +31,7 @@ function readValue(form: HTMLFormElement, name: string) {
 }
 
 export function bindContactFields(form: HTMLFormElement, signal?: AbortSignal) {
+  bindFormStart(form, signal);
   const phone = form.querySelector<HTMLInputElement>('input[name="phone"]');
   const hint = form.querySelector<HTMLElement>('[data-phone-hint]');
   if (!phone) return;
@@ -44,11 +46,27 @@ export function bindContactFields(form: HTMLFormElement, signal?: AbortSignal) {
   phone.addEventListener('input', normalize, { signal });
 }
 
+function formSource(form: HTMLFormElement): LeadSource {
+  if (form.id === 'audit-form') return 'audit';
+  return form.id === 'contact-modal-form' ? 'modal' : 'contact';
+}
+
+function bindFormStart(form: HTMLFormElement, signal?: AbortSignal) {
+  const source = formSource(form);
+  let started = false;
+  form.addEventListener('input', () => {
+    if (!started) goal('form_start', { source });
+    started = true;
+  }, { signal });
+  form.addEventListener('reset', () => { started = false; }, { signal });
+}
+
 export function validateLeadForm(form: HTMLFormElement) {
   const invalid = form.querySelector<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>(
     'input:invalid, select:invalid, textarea:invalid'
   );
   if (!invalid) return true;
+  goal('form_invalid', { field: invalid.name, source: formSource(form) });
 
   // Use the translated phone hint instead of a browser tooltip covering it.
   const hint = form.querySelector<HTMLElement>('[data-phone-hint]');
@@ -83,20 +101,26 @@ export function readLeadForm(form: HTMLFormElement, source: LeadSource): LeadPay
 }
 
 export async function submitLead(payload: LeadPayload) {
-  const response = await fetch('/api/contact', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      Accept: 'application/json',
-    },
-    body: JSON.stringify(payload),
-  });
-
+  const source = payload.source;
+  goal('form_submit', { source });
+  let response: Response;
+  try {
+    response = await fetch('/api/contact', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(payload),
+    });
+  } catch (error) {
+    goal('form_error', { source, reason: 'network' });
+    throw error;
+  }
   if (!response.ok) {
+    goal('form_error', { source, reason: String(response.status) });
     throw new Error('Send failed');
   }
 
-  track('Lead submitted', { source: payload.source, page: window.location.pathname });
+  const result = await response.json();
+  if (result.received === true) trackEvent('Lead submitted', 'lead_received', { source });
 }
 
 export function bindLeadForm(
@@ -114,6 +138,7 @@ export function bindLeadForm(
   let timer: number | undefined;
 
   if (source === 'contact') bindContactFields(form);
+  else bindFormStart(form);
 
   form.addEventListener('submit', async (event) => {
     event.preventDefault();

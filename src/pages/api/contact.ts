@@ -19,8 +19,8 @@ export const POST: APIRoute = async ({ request }) => {
       return json({ ok: false }, 400);
     }
 
-    await deliverLead(body);
-    return json({ ok: true });
+    const result = await deliverLead(body);
+    return json({ ok: true, received: !result.skipped });
   } catch (error) {
     const message = error instanceof Error ? error.message : '';
     if (message === 'Invalid lead') {
