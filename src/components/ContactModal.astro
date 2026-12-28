@@ -10,7 +10,7 @@ interface Props {
 const { t } = Astro.props;
 ---
 
-<div id="contact-modal-root">
+<div id="contact-modal-root" class="ym-hide-content">
 <dialog
   id="contact-modal-backdrop"
   class="fixed inset-0 z-[100] flex items-end justify-center sm:items-center sm:p-4 md:p-6 bg-ink/45 sm:backdrop-blur-md opacity-0 pointer-events-none"
@@ -129,8 +129,8 @@ const { t } = Astro.props;
             <div class="grow border-t border-hairline/60"></div>
           </div>
 
-          <form id="contact-modal-form" class="relative flex flex-col gap-3 sm:gap-4" novalidate>
-            <input type="text" name="hp" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" aria-label="Leave empty" />
+          <form id="contact-modal-form" class="ym-hide-content ym-disable-submit relative flex flex-col gap-3 sm:gap-4" novalidate>
+            <input type="text" name="hp" class="ym-disable-keys hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" aria-label="Leave empty" />
             <div>
               <label for="modal-name" class="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-muted">
                 {t.modal.formName}
@@ -143,7 +143,7 @@ const { t } = Astro.props;
                 required
                 autocomplete="name"
                 placeholder={t.modal.formNamePlaceholder}
-                class="field"
+                class="ym-disable-keys field"
               />
             </div>
 
@@ -173,7 +173,7 @@ const { t } = Astro.props;
                   autocomplete="tel"
                   inputmode="numeric"
                   placeholder={t.modal.formPhonePlaceholder}
-                  class="phone-field-input"
+                  class="ym-disable-keys phone-field-input"
                 />
               </label>
               <p id="contactmodal-phone-hint" data-phone-hint hidden class="mt-1 text-sm text-red-700" role="alert">{t.contact.phoneHint}</p>
@@ -188,7 +188,7 @@ const { t } = Astro.props;
                   id="modal-interest"
                   name="interest"
                   required
-                  class="field cursor-pointer appearance-none bg-inset pr-10"
+                  class="ym-disable-keys field cursor-pointer appearance-none bg-inset pr-10"
                 >
                   <option value="" disabled selected>{t.modal.formInterestPlaceholder}</option>
                   {t.modal.formInterestOptions.map((item) => (
@@ -212,7 +212,7 @@ const { t } = Astro.props;
                 name="message"
                 rows="2"
                 placeholder={t.modal.formMessagePlaceholder}
-                class="field min-h-[4.5rem] resize-none sm:min-h-[5.75rem]"
+                class="ym-disable-keys field min-h-[4.5rem] resize-none sm:min-h-[5.75rem]"
               ></textarea>
             </div>
 

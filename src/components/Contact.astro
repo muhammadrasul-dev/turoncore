@@ -105,8 +105,8 @@ const contactItems = [
           </ul>
         </div>
 
-        <form id="contact-form" class="relative min-w-0 flex flex-col gap-4" novalidate>
-          <input type="text" name="hp" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" aria-label="Leave empty" />
+        <form id="contact-form" class="ym-hide-content ym-disable-submit relative min-w-0 flex flex-col gap-4" novalidate>
+          <input type="text" name="hp" class="ym-disable-keys hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" aria-label="Leave empty" />
           <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
               <label for="name" class="mb-2 block text-sm font-medium text-muted">
@@ -120,7 +120,7 @@ const contactItems = [
                 required
                 autocomplete="name"
                 placeholder={t.contact.form.namePlaceholder}
-                class="field"
+                class="ym-disable-keys field"
               />
             </div>
             <div>
@@ -149,7 +149,7 @@ const contactItems = [
                   autocomplete="tel"
                   inputmode="numeric"
                   placeholder={t.contact.form.phonePlaceholder}
-                  class="phone-field-input"
+                  class="ym-disable-keys phone-field-input"
                 />
               </label>
               <p id="contact-phone-hint" data-phone-hint hidden class="mt-1 text-sm text-red-700" role="alert">{t.contact.phoneHint}</p>
@@ -165,7 +165,7 @@ const contactItems = [
                 id="interest"
                 name="interest"
                 required
-                class="field cursor-pointer appearance-none pr-10"
+                class="ym-disable-keys field cursor-pointer appearance-none pr-10"
               >
                 <option value="" disabled selected>{t.contact.form.interestPlaceholder}</option>
                 {
@@ -192,7 +192,7 @@ const contactItems = [
               rows="6"
               required
               placeholder={t.contact.form.messagePlaceholder}
-              class="field resize-none"></textarea>
+              class="ym-disable-keys field resize-none"></textarea>
           </div>
 
           <div class="mt-2 flex flex-wrap items-center gap-4">
