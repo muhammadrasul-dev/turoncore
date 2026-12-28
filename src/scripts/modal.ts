@@ -1,4 +1,5 @@
-import { bindContactFields, hasSubmittedLead, markLeadSubmitted, readLeadForm, submitLead, validateLeadForm } from './forms.ts';
+import { goal } from './metrica.ts';
+import { bindContactFields, hasSubmittedLead, markLeadSubmitted, submitLead, validateLeadForm } from './forms.ts';
 
 const SESSION_KEY = 'tc-modal-shown';
 const LAST_SHOWN_KEY = 'tc-modal-last-shown';
@@ -111,6 +112,8 @@ function bindContactModal() {
     opened = true;
     backdrop.classList.add('open');
     backdrop.showModal();
+    goal('modal_view', { source: 'exit_intent' });
+    goal('form_view', { source: 'modal' });
     closeBtn.focus({ preventScroll: true });
     lockPage();
     storageSet(sessionStorage, SESSION_KEY, '1');
@@ -133,7 +136,8 @@ function bindContactModal() {
     tryShow();
   }
 
-  function closeModal() {
+  function closeModal(reason: string) {
+    if (backdrop.open) goal('modal_close', { reason });
     window.clearTimeout(successTimer);
     backdrop.classList.remove('open');
     backdrop.close();
@@ -141,19 +145,19 @@ function bindContactModal() {
     storageSet(sessionStorage, SESSION_KEY, '1');
   }
 
-  closeBtn.addEventListener('click', closeModal, { signal });
+  closeBtn.addEventListener('click', () => closeModal('button'), { signal });
 
   backdrop.addEventListener(
     'click',
     (e) => {
-      if (e.target === backdrop) closeModal();
+      if (e.target === backdrop) closeModal('backdrop');
     },
     { signal }
   );
 
   backdrop.addEventListener('cancel', (event) => {
     event.preventDefault();
-    closeModal();
+    closeModal('escape');
   }, { signal });
 
   // Wrap keyboard focus at both ends of the dialog.
@@ -186,7 +190,7 @@ function bindContactModal() {
         if (errorEl) errorEl.hidden = true;
 
         try {
-          await submitLead(readLeadForm(form, 'modal'));
+          await submitLead(form, 'modal');
           markLeadSubmitted();
         } catch {
           if (errorEl) {
@@ -205,7 +209,7 @@ function bindContactModal() {
           successScreen.removeAttribute('aria-hidden');
           successScreen.classList.remove('opacity-0', 'pointer-events-none');
           successScreen.focus();
-          successTimer = window.setTimeout(closeModal, 4000);
+          successTimer = window.setTimeout(() => closeModal('success'), 4000);
         }
       },
       { signal }
@@ -239,7 +243,7 @@ function bindContactModal() {
     abort.abort();
     window.clearInterval(retryTimer);
     if (successTimer) window.clearTimeout(successTimer);
-    if (backdrop.open) closeModal();
+    if (backdrop.open) closeModal('cleanup');
   };
 }
 

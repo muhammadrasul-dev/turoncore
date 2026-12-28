@@ -53,12 +53,27 @@ function formSource(form: HTMLFormElement): LeadSource {
 
 function bindFormStart(form: HTMLFormElement, signal?: AbortSignal) {
   const source = formSource(form);
-  let started = false;
-  form.addEventListener('input', () => {
-    if (!started) goal('form_start', { source });
-    started = true;
+  const touched = new Set<string>();
+  form.addEventListener('input', ({ target }) => {
+    if (!(target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement ||
+        target instanceof HTMLSelectElement)) return;
+    const field = target.name;
+    if (!['name', 'phone', 'message', 'interest', 'website', 'email', 'sector'].includes(field)) return;
+    if (!touched.size) goal('form_start', { source });
+    if (!touched.has(field)) goal('form_field_start', { source, field });
+    touched.add(field);
+    if (field === 'interest') goal('interest_select', { source, interest: interestCode(form) });
   }, { signal });
-  form.addEventListener('reset', () => { started = false; }, { signal });
+  form.addEventListener('reset', () => touched.clear(), { signal });
+}
+
+// Codes match the localized option order. Never forward form values to analytics.
+function interestCode(form: HTMLFormElement) {
+  const select = form.querySelector<HTMLSelectElement>('select[name="interest"]');
+  const options = formSource(form) === 'modal'
+    ? ['mobile', 'web', 'existing', 'team', 'partnership', 'consulting', 'other']
+    : ['mobile', 'partnership', 'team', 'web', 'consulting', 'undecided'];
+  return select ? options[select.selectedIndex - 1] ?? 'unset' : 'none';
 }
 
 export function validateLeadForm(form: HTMLFormElement) {
@@ -66,7 +81,8 @@ export function validateLeadForm(form: HTMLFormElement) {
     'input:invalid, select:invalid, textarea:invalid'
   );
   if (!invalid) return true;
-  goal('form_invalid', { field: invalid.name, source: formSource(form) });
+  const reason = invalid.validity.valueMissing ? 'required' : 'format';
+  goal('form_invalid', { field: invalid.name, source: formSource(form), reason });
 
   // Use the translated phone hint instead of a browser tooltip covering it.
   const hint = form.querySelector<HTMLElement>('[data-phone-hint]');
@@ -100,9 +116,10 @@ export function readLeadForm(form: HTMLFormElement, source: LeadSource): LeadPay
   return lead;
 }
 
-export async function submitLead(payload: LeadPayload) {
-  const source = payload.source;
-  goal('form_submit', { source });
+export async function submitLead(form: HTMLFormElement, source: LeadSource) {
+  const payload = readLeadForm(form, source);
+  const params = { source, interest: interestCode(form) };
+  goal('form_submit', params);
   let response: Response;
   try {
     response = await fetch('/api/contact', {
@@ -120,7 +137,7 @@ export async function submitLead(payload: LeadPayload) {
   }
 
   const result = await response.json();
-  if (result.received === true) trackEvent('Lead submitted', 'lead_received', { source });
+  if (result.received === true) trackEvent('Lead submitted', 'lead_received', params);
 }
 
 export function bindLeadForm(
@@ -150,7 +167,7 @@ export function bindLeadForm(
     errorEl?.classList.add('opacity-0');
 
     try {
-      await submitLead(readLeadForm(form, source));
+      await submitLead(form, source);
       markLeadSubmitted();
       successEl?.classList.remove('opacity-0');
       successEl?.scrollIntoView({ block: 'nearest' });
