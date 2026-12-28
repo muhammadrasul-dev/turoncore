@@ -35,6 +35,9 @@ async function check(browser, host, lang, width) {
   }
   const waitFor = event => p.waitForFunction(name => window.calls?.some(c => c[2] === name), event);
   await waitFor('section_view');
+  assert.equal(await p.evaluate(() => window.calls[0][2].webvisor), false);
+  assert.equal(await p.locator('form:not(.ym-hide-content), form :is(input, textarea, select):not(.ym-disable-keys)').count(), 0);
+  assert(await p.locator('#replay-preferences').isVisible());
   assert.equal(loads, 1);
   await p.locator('.dock button').first().click();
   await p.keyboard.press('ArrowRight');
@@ -98,6 +101,14 @@ async function check(browser, host, lang, width) {
     await p.keyboard.press('Escape');
     await waitFor('modal_close');
     assert(await p.evaluate(() => window.calls.some(c => c[3]?.reason === 'escape')));
+  }
+  if (width === 390) {
+    await p.click('[data-replay-allow]');
+    assert(await p.locator('[data-replay-allow]').isHidden());
+    await p.reload();
+    await p.waitForFunction(() => window.calls?.[0][2].webvisor === true);
+    await Promise.all([p.waitForEvent('load'), p.click('[data-replay-deny]')]);
+    await p.waitForFunction(() => window.calls?.[0][2].webvisor === false);
   }
   assert.deepEqual(errors, []);
   console.log(lang, width, 'OK');

@@ -1,3 +1,5 @@
+import { bindReplayPreferences, replayAllowed } from './replay.ts';
+
 // Queue calls until the asynchronous Yandex tag is ready.
 type Ym = ((id: number, method: string, ...args: unknown[]) => void) & {
   a?: IArguments[];
@@ -42,11 +44,12 @@ export function initMetrica() {
     }
     // Send one filtered page view. External contact URLs are handled as goals.
     window.ym(counter, 'init', {
-      defer: true, clickmap: true, accurateTrackBounce: true, trackLinks: false, webvisor: false,
+      defer: true, clickmap: true, accurateTrackBounce: true, trackLinks: false, webvisor: replayAllowed(),
     });
     const referer = document.referrer ? new URL(document.referrer).origin : '';
     window.ym(counter, 'hit', pageUrl(), { referer, params: { language: document.documentElement.lang } });
     active = true;
+    bindReplayPreferences();
     return true;
   } catch {
     // Analytics must never prevent the page or contact form from working.

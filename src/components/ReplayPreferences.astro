@@ -1,0 +1,33 @@
+---
+import type { Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const copy = {
+  uz: {
+    title: 'Tashrif yozuvi',
+    info: 'Saytni yaxshilash uchun Yandex Webvisor bosish va sahifani surish kabi harakatlaringizni yozib olishi mumkin. Forma maydonlari yashiriladi. Tanlovni shu yerda o‘zgartirasiz. Yozuvni o‘chirishda sahifa yangilanadi.',
+    allow: 'Keyingi sahifadan ruxsat berish', deny: 'Ruxsat bermaslik', stop: 'Yozuvni o‘chirish',
+    enabled: 'Ruxsat berilgan', disabled: 'O‘chiq',
+  },
+  ru: {
+    title: 'Запись визита',
+    info: 'Чтобы улучшить сайт, мы можем записывать клики и прокрутку с помощью Яндекс Вебвизора. Поля форм скрыты. Изменить выбор можно здесь. При отключении записи страница обновится.',
+    allow: 'Разрешить со следующей страницы', deny: 'Не разрешать', stop: 'Отключить запись',
+    enabled: 'Разрешено', disabled: 'Отключено',
+  },
+  en: {
+    title: 'Session replay',
+    info: 'To improve the site, we can use Yandex Session Replay to record clicks and scrolling. Form fields are masked. You can change your choice here. Turning off recording reloads the page.',
+    allow: 'Allow from the next page', deny: 'Decline', stop: 'Turn off recording',
+    enabled: 'Allowed', disabled: 'Off',
+  },
+}[Astro.props.lang];
+---
+<div id="replay-preferences" hidden class="ym-hide-content border-t border-hairline py-5 text-sm">
+  <h2 class="font-semibold text-ink">{copy.title}</h2>
+  <p class="mt-1 max-w-3xl text-muted">{copy.info}</p>
+  <div class="mt-3 flex flex-wrap items-center gap-3">
+    <button type="button" data-replay-allow class="btn btn-soft px-4 py-2">{copy.allow}</button>
+    <button type="button" data-replay-deny data-stop={copy.stop} class="btn btn-soft px-4 py-2">{copy.deny}</button>
+    <span role="status" data-on={copy.enabled} data-off={copy.disabled}></span>
+  </div>
+</div>

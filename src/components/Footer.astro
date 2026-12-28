@@ -1,5 +1,6 @@
 ---
 import { getHomePath, getLocalizedPath, type Lang, type Translations } from '../i18n/ui';
+import ReplayPreferences from './ReplayPreferences.astro';
 import Logo from './ui/Logo.astro';
 
 interface Props {
@@ -165,6 +166,7 @@ const socials = [
     >
     </div>
 
+    <ReplayPreferences lang={lang} />
     <div class="flex flex-wrap items-center justify-between gap-4 py-7 text-sm text-faint">
       <p>&copy; {year} TuronCore - {t.footer.rights}</p>
       <span>{t.footer.createdIn}</span>
