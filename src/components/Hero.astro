@@ -47,6 +47,7 @@ const center = Math.floor(apps.length / 2);
 </section>
 
 <script>
+  import { goal } from '../scripts/metrica.ts';
   const room = document.querySelector<HTMLElement>('.showroom');
   if (room) {
     const phones = room.querySelectorAll<HTMLElement>('.phone');
@@ -55,8 +56,13 @@ const center = Math.floor(apps.length / 2);
     const count = controls.length;
     const middle = Math.floor(count / 2);
     let selected = middle;
-    function select(index: number) {
+    function select(index: number, method: string) {
+      const before = selected;
       selected = (index + count) % count;
+      if (before !== selected) {
+        const project = links[selected].getAttribute('href')?.split('/').filter(Boolean).pop();
+        if (project) goal('showcase_select', { project, method });
+      }
       controls.forEach((control, i) => {
         control.setAttribute('aria-pressed', String(i === selected));
         links[i].hidden = i !== selected;
@@ -64,11 +70,11 @@ const center = Math.floor(apps.length / 2);
       });
     }
     controls.forEach((control, i) => {
-      control.addEventListener('click', () => select(i));
+      control.addEventListener('click', e => select(i, e.detail ? 'button' : 'keyboard'));
       control.addEventListener('keydown', e => {
         if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
         e.preventDefault();
-        select(i + (e.key === 'ArrowRight' ? 1 : -1));
+        select(i + (e.key === 'ArrowRight' ? 1 : -1), 'keyboard');
         controls[selected].focus();
       });
     });
@@ -80,7 +86,7 @@ const center = Math.floor(apps.length / 2);
     room.addEventListener('touchend', e => {
       const dx = e.changedTouches[0].clientX - x;
       const dy = e.changedTouches[0].clientY - y;
-      if (Math.abs(dx) > Math.max(48, Math.abs(dy))) select(selected + (dx < 0 ? 1 : -1));
+      if (Math.abs(dx) > Math.max(48, Math.abs(dy))) select(selected + (dx < 0 ? 1 : -1), 'swipe');
     });
   }
 </script>

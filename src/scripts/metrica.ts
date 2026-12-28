@@ -10,8 +10,13 @@ declare global {
 const counter = Number(import.meta.env.PUBLIC_YANDEX_METRICA_ID ?? '116103328');
 let active = false;
 
+function canonicalPath() {
+  const canonical = document.querySelector<HTMLLinkElement>('link[rel=canonical]');
+  return canonical ? new URL(canonical.href).pathname : '/';
+}
+
 function pageUrl() {
-  const page = new URL(location.pathname, location.origin);
+  const page = new URL(canonicalPath(), location.origin);
   const query = new URLSearchParams(location.search);
   for (const key of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'yclid']) {
     const value = query.get(key);
@@ -42,6 +47,7 @@ export function initMetrica() {
     const referer = document.referrer ? new URL(document.referrer).origin : '';
     window.ym(counter, 'hit', pageUrl(), { referer, params: { language: document.documentElement.lang } });
     active = true;
+    return true;
   } catch {
     // Analytics must never prevent the page or contact form from working.
     active = false;
@@ -51,7 +57,11 @@ export function initMetrica() {
 export function goal(name: string, params: Record<string, string>) {
   if (!active) return;
   try {
-    window.ym?.(counter, 'reachGoal', name, { language: document.documentElement.lang, ...params });
+    const page = canonicalPath()
+      .replace(/^\/(uz|ru|en)(?=\/|$)/, '').replace(/^\/|\/$/g, '') || 'home';
+    const context = { language: document.documentElement.lang, page, ...params };
+    // Keep existing goal dimensions and group event-specific fields in session reports.
+    window.ym?.(counter, 'reachGoal', name, { ...context, actions: { [name]: context } });
   } catch {
     active = false;
   }
